@@ -87,9 +87,10 @@ Sergio dijo en #93 que responderá aparte y lo registrará en `DECISIONES-PO.md`
 2. Mantener el `409` y quitar del contrato la frase del reenvío, declarando el límite.
 
 **Decisión del PO (28-nov, [`DECISIONES-PO.md`](../../../plan/hito-5/DECISIONES-PO.md)):** opción 1
-como comportamiento final, que es lo que ya dice el contrato. Se implementa después del H5. En H5 se
-declara como límite: si vence el enlace de una cuenta de prueba, David la elimina en Supabase y el
-administrador la vuelve a dar de alta.
+como comportamiento final, que es lo que ya dice el contrato. Se implementa después del H5 (en el H6
+es una entrega P1). En H5 se declara como límite: la demostración usa una cuenta de prueba dada de
+alta poco antes, con el enlace vigente. Si el enlace vence, se da de alta otra cuenta de prueba con
+un correo distinto; no se borran registros a mano en la base de datos.
 
 ## Límites
 

@@ -108,10 +108,10 @@ que no entran.
   existente siguen respondiendo `409 CORREO_NO_DISPONIBLE`. Es lo que ya dice el contrato de
   `activarCuenta`, así que **el contrato no cambia**.
 - **En H5 no se implementa:** se decide la víspera de la presentación y no se despliega código nuevo
-  sin probarlo. Se hace en un PR aparte del backend después del H5.
-- **Mientras tanto se declara como límite** en la evidencia de FEAT-13. Si el enlace de una cuenta de
-  prueba vence, David elimina en Supabase esa cuenta sin activar y el administrador la vuelve a dar
-  de alta. Las cuentas de H5 son de prueba, así que no se pierden datos reales.
+  sin probarlo. Se hace en un PR aparte del backend después del H5 (en el H6 es una entrega P1).
+- **Mientras tanto se declara como límite** en la evidencia de FEAT-13. La demostración usa una
+  cuenta de prueba dada de alta poco antes, con el enlace vigente. Si el enlace vence, se da de alta
+  otra cuenta de prueba con un correo distinto. No se borran registros a mano en la base de datos.
 
 ### Persistencia de la sesión al recargar
 
