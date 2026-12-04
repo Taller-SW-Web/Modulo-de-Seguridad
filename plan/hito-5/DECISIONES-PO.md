@@ -101,6 +101,18 @@ que no entran.
   del backend, que solo registra los eventos recibidos. Se presenta como lo que
   es: un consumidor de demostración de G7, no una integración con otro módulo.
 
+### Enlace de activación vencido (FEAT-13, 28-nov)
+
+- **Comportamiento final:** un alta sobre una cuenta `PENDIENTE_VERIFICACION` **sin términos
+  aceptados** reemite el enlace de activación e invalida el anterior. Las demás altas con un correo
+  existente siguen respondiendo `409 CORREO_NO_DISPONIBLE`. Es lo que ya dice el contrato de
+  `activarCuenta`, así que **el contrato no cambia**.
+- **En H5 no se implementa:** se decide la víspera de la presentación y no se despliega código nuevo
+  sin probarlo. Se hace en un PR aparte del backend después del H5 (en el H6 es una entrega P1).
+- **Mientras tanto se declara como límite** en la evidencia de FEAT-13. La demostración usa una
+  cuenta de prueba dada de alta poco antes, con el enlace vigente. Si el enlace vence, se da de alta
+  otra cuenta de prueba con un correo distinto. No se borran registros a mano en la base de datos.
+
 ### Persistencia de la sesión al recargar
 
 Sin cambios en H5. Los tokens siguen en memoria y recargar la página exige
