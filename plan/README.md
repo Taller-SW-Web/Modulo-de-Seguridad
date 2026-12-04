@@ -23,6 +23,8 @@ URL aún debe comunicarse. Abrir los clones de código y documentación a la IA.
 7. [Hito 3 por estudiante](hito-3/README.md) y [antes de codificar](hito-3/ANTES-DE-CODIFICAR.md).
 8. [Hitos y responsabilidad individual](../docs/hitos-y-alcance-individual.md):
    fuentes de evaluación y confirmación de avance por incrementos.
+9. [Hito 6](hito-6/README.md) · plan, [tableros](../tareas/hito-6/README.md)
+   y [evidencia de la entrega final](../docs/evidencia/h6/README.md).
 
 Specs en `specs/`; planes en `plan/` y tableros de ejecución en `tareas/hito-3/`. Una tarea de frontend
 o backend no es una funcionalidad nueva ni cambia el dueño de la épica.
