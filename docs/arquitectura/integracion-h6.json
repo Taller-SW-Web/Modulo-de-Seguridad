@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Integración — candidato H6",
+    "output": "integracion-h6.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1200,
+      700
+    ],
+    "views": [
+      {
+        "id": "ab",
+        "label": "Prueba A/B G1 + G5",
+        "focus": [
+          "personas",
+          "spa",
+          "auth",
+          "g1",
+          "g1bff",
+          "g5"
+        ],
+        "note": "A y B inician sesión en G7; Marketplace y Ventas muestran el pedido a A y se lo niegan a B."
+      },
+      {
+        "id": "servicio",
+        "label": "Tokens de servicio",
+        "focus": [
+          "g1bff",
+          "g5",
+          "otros",
+          "apim",
+          "auth"
+        ],
+        "note": "Cada módulo pide su token con client_credentials por la pasarela, con su propia clave."
+      },
+      {
+        "id": "retail",
+        "label": "Retail POS",
+        "focus": [
+          "g4",
+          "apim",
+          "auth"
+        ],
+        "note": "Búsqueda por documento y alta asistida: pasa a P1 solo si G4 confirma antes de T−5."
+      },
+      {
+        "id": "eventos",
+        "label": "Eventos",
+        "focus": [
+          "auth",
+          "rabbit"
+        ],
+        "note": "Bajas, bloqueos y cambios de rol por RabbitMQ; G1 ya los consume en su broker de pruebas."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "personas",
+      "type": "external",
+      "label": "Personas A y B",
+      "sublabel": "cuentas de prueba",
+      "pos": [
+        40,
+        70
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "g1",
+      "type": "frontend",
+      "label": "G1 Marketplace",
+      "sublabel": "tienda web",
+      "pos": [
+        40,
+        250
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "g1bff",
+      "type": "backend",
+      "label": "G1 BFF",
+      "sublabel": "modulo-marketplace",
+      "pos": [
+        330,
+        170
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "g5",
+      "type": "backend",
+      "label": "G5 Ventas",
+      "sublabel": "pedido y titular",
+      "pos": [
+        330,
+        340
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "g4",
+      "type": "frontend",
+      "label": "G4 Retail POS",
+      "sublabel": "P2, condicional",
+      "pos": [
+        330,
+        480
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "otros",
+      "type": "external",
+      "label": "G2 · G3 · G6",
+      "sublabel": "Despacho, Chatbot, Productos",
+      "pos": [
+        330,
+        610
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "apim",
+      "type": "security",
+      "label": "API Management",
+      "sublabel": "clave por módulo",
+      "pos": [
+        630,
+        336
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "spa",
+      "type": "frontend",
+      "label": "SPA G7",
+      "sublabel": "login · MFA",
+      "pos": [
+        900,
+        70
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "backend",
+      "label": "auth-service",
+      "sublabel": "JWT RS256 · JWKS",
+      "pos": [
+        900,
+        336
+      ],
+      "size": [
+        200,
+        72
+      ],
+      "tag": "proveedor de identidad"
+    },
+    {
+      "id": "rabbit",
+      "type": "messagebus",
+      "label": "RabbitMQ",
+      "sublabel": "usuario.* → G1",
+      "pos": [
+        900,
+        540
+      ],
+      "size": [
+        200,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Seguridad G7",
+      "wraps": [
+        "apim",
+        "spa",
+        "auth",
+        "rabbit"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "personas-spa",
+      "from": "personas",
+      "to": "spa",
+      "label": "login · MFA",
+      "variant": "emphasis"
+    },
+    {
+      "id": "personas-g1",
+      "from": "personas",
+      "to": "g1",
+      "label": "HTTPS",
+      "labelAt": [
+        135,
+        192
+      ]
+    },
+    {
+      "id": "spa-auth",
+      "from": "spa",
+      "to": "auth",
+      "label": "REST · JWT",
+      "variant": "emphasis",
+      "labelAt": [
+        1000,
+        235
+      ]
+    },
+    {
+      "id": "g1-g1bff",
+      "from": "g1",
+      "to": "g1bff",
+      "label": "JWT"
+    },
+    {
+      "id": "g1bff-g5",
+      "from": "g1bff",
+      "to": "g5",
+      "label": "pedido",
+      "labelAt": [
+        425,
+        287
+      ]
+    },
+    {
+      "id": "g1bff-apim",
+      "from": "g1bff",
+      "to": "apim",
+      "label": "token"
+    },
+    {
+      "id": "g5-apim",
+      "from": "g5",
+      "to": "apim"
+    },
+    {
+      "id": "g4-apim",
+      "from": "g4",
+      "to": "apim",
+      "variant": "dashed"
+    },
+    {
+      "id": "otros-apim",
+      "from": "otros",
+      "to": "apim"
+    },
+    {
+      "id": "apim-auth",
+      "from": "apim",
+      "to": "auth",
+      "label": "HTTPS",
+      "variant": "security"
+    },
+    {
+      "id": "auth-rabbit",
+      "from": "auth",
+      "to": "rabbit",
+      "label": "AMQP",
+      "variant": "dashed",
+      "labelAt": [
+        1000,
+        474
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Se demuestra (P1)",
+      "items": [
+        "A ve su pedido; B no lo ve ni lo abre",
+        "G5 confirma el mismo pedidoId"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Condicional",
+      "items": [
+        "Retail POS: decisión de David a T−5, 18:00",
+        "Eventos: entorno de RabbitMQ por confirmar"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Validación",
+      "items": [
+        "Cada módulo valida el JWT con el JWKS",
+        "Introspección antes de operaciones sensibles"
+      ]
+    }
+  ]
+}
