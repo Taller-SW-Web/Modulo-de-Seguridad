@@ -6,13 +6,13 @@ Dominio: coordinación G1/G5/G4, SPA de Auditoría, integración, despliegue y s
 
 ## H6-DAV-01 · Desbloquear la semana
 
-**Estado** · Pendiente. **Prioridad** · P1. **Corte** · T−6.
+**Estado** · En curso. **Prioridad** · P1. **Corte** · T−6.
 
 - **Resultado.** Entorno QA, SHA Live de backend y SPA, cuentas sintéticas y ventanas externas disponibles.
 - **Dependencia.** Acceso a Render y QA, responsables de G1/G5/G4.
 - **Primer paso.** Consultar los SHA del despliegue activo. Preparar registros para las cuentas A/B y acordar operadores y ventanas con cada equipo.
 - **Aceptación.** SHA y entorno de ambos servicios registrados. G1/G5 confirma pedido y ventana. Estado de G4 anotado con el siguiente paso.
-- **Evidencia.** Ficha operativa y confirmaciones sanitizadas en el índice H6.
+- **Evidencia.** [Ficha de coordinación G1/G5](../../../docs/evidencia/h6/INTEGRACION.md) con el pedido candidato y referencias de CI. Pendientes los SHA activos, la confirmación de operadores y la ventana.
 
 ## H6-DAV-02 · Construir e integrar Auditoría en la SPA
 
