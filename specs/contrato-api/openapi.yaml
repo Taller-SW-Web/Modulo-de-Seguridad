@@ -1704,7 +1704,8 @@ paths:
 
         El enlace es de un solo uso y vale **72 horas**. Si venció, un
         administrador o el vendedor puede reenviarlo con un alta nueva sobre la
-        misma cuenta, o el titular puede usar la recuperación de contraseña.
+        misma cuenta; el enlace anterior queda invalidado. La recuperación de
+        contraseña no sirve para una cuenta sin activar.
       security: []
       requestBody:
         required: true
