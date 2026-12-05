@@ -9,7 +9,7 @@
 | [Integraciones reales](INTEGRACION.md) | David y Jose Luis | Pedido cotejado G1/G5 y sesiones A/B. Retail se incorpora con prueba de POS en la ventana acordada. | Pendiente H6 |
 | Seguridad | Juan José y Jose Luis | SHA del candidato, ejecuciones de CI, informe dinámico de QA y resultados de controles en ejecución. | Pendiente |
 | UX | Valery y Eva | Dos mejoras visibles con capturas antes/después y resultados de teclado, estados vacíos y errores. | Pendiente |
-| Observabilidad y alertas | Sergio | Mismo identificador de petición en respuesta y log. Regla disparada, notificación y recuperación. | Pendiente |
+| Observabilidad y alertas ([H6-SER-02](../../../tareas/hito-6/sergio-osorio/TAREAS.md#h6-ser-02--verificar-correlación-y-alerta)) | Sergio | Ejecución controlada en QA con gráfico de Azure Monitor, regla disparada, aviso recibido, mismo `X-Request-Id` en respuesta y log, y recuperación del flujo. | Pendiente |
 | Arquitectura | Sergio y Jose Luis | Diagramas revisados con el recorrido, el entorno y la versión final. | Pendiente |
 | [Resumen funcional](RESUMEN-FUNCIONAL.md) | Valery | Estado por épica y enlace a la evidencia de la versión candidata. | Pendiente de actualización |
 | Contribuciones GitHub | Todo el equipo | Tarea, PR revisado, ejecución y evidencia por integrante. | Pendiente |
@@ -26,3 +26,5 @@
 | Estado | Verificada, pendiente o bloqueada, con motivo y siguiente responsable |
 
 Usar cuentas y datos de prueba. Sanitizar capturas y reportes antes de incorporarlos a GitHub o a la sustentación. Las evidencias de otro equipo identifican quién comprobó el resultado.
+
+Para la ejecución de observabilidad, registrar el síntoma visible, la métrica, el umbral, la ventana, la severidad y el destinatario del aviso. Adjuntar el gráfico, la alerta disparada, la notificación recibida, la correlación y la comprobación de recuperación, con entorno, SHA y hora de Lima.

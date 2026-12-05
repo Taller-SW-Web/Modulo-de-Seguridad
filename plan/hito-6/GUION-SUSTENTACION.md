@@ -8,7 +8,7 @@ Duración de referencia de 20 minutos, sujeta al tiempo oficial. David abre, con
 | 2–10 | Centro de Seguridad. Ingreso de superadmin con MFA, alta recuperable, rol, bloqueo y Auditoría. | David muestra el nuevo enlace sobre la misma cuenta. Asigna un rol y bloquea una cuenta de prueba. Abre Auditoría, filtra por esa cuenta y señala actor, hora y resultado. Muestra la respuesta `403` con una cuenta sin el permiso. |
 | 10–14 | Marketplace y evidencia de Ventas para el mismo pedido. | David y Jose Luis muestran A y B en sesiones separadas. A ve el pedido, B queda fuera del listado y el detalle le deniega el acceso. Retail POS se muestra en este bloque si pasó la prueba conjunta. |
 | 14–17 | Ejecución de CI, informe dinámico e imágenes de UX. | Juan José explica qué revisó cada herramienta. Valery muestra dos cambios en la experiencia de administración y activación, con sus resultados. |
-| 17–20 | Respuesta y log correlacionados, alerta y notificación. Índice de entrega. | Sergio sigue el mismo identificador y muestra la alerta disparada. David cierra con el SHA desplegado y la evidencia disponible por integrante. |
+| 17–20 | Gráfico de Azure Monitor, alerta disparada y aviso recibido. Respuesta y log con el mismo `X-Request-Id`, recuperación e índice de entrega. | Sergio explica qué vio el usuario en QA, por ejemplo, un fallo al iniciar sesión. Señala el umbral, la ventana y la severidad, muestra qué indica el aviso y cómo se comprobó la recuperación. David cierra con el entorno, el SHA desplegado y la evidencia por integrante. |
 
 ## Comprobaciones de ensayo
 
@@ -16,3 +16,4 @@ Duración de referencia de 20 minutos, sujeta al tiempo oficial. David abre, con
 2. Cotejar los bloques de Auditoría y Ventas por sus identificadores. Ensayar el caso inválido de activación antes de mostrar el nuevo enlace.
 3. Confirmar estabilidad de los servicios y versiones. Si falla una demo en vivo, usar la captura o grabación de la **ejecución real del ensayo** y decir qué entorno y hora muestra.
 4. Revisar las evidencias en orden. Render y Azure se abren en las vistas de logs y alertas, con secretos y datos personales fuera de pantalla.
+5. Ensayar el fallo controlado en QA. Comprobar que el destinatario del grupo de acción reciba el aviso y que el flujo vuelva a funcionar. Guardar las capturas con el entorno, el SHA y la hora de Lima.

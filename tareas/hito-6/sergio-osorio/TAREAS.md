@@ -18,11 +18,11 @@ Segundo responsable y dueño del contrato.
 
 **Estado** · Pendiente. **Prioridad** · P1. **Corte** · T−2.
 
-- **Resultado.** Una petición correlacionada y una alerta controlada con notificación al equipo.
-- **Dependencia.** Backend #94, acceso a Azure y entorno de prueba acordado.
-- **Primer paso.** Cotejar el estado del PR y abrir Azure Monitor para validar métrica, condición y grupo de acción.
-- **Aceptación.** Mismo X-Request-Id visible en respuesta y logs. Regla disparada de manera controlada, notificación recibida y recuperación observada.
-- **Evidencia.** Trazas sanitizadas, capturas de regla/alerta y notificación sin datos personales.
+- **Resultado.** Una alerta en Azure Monitor que detecte un fallo visible para el usuario en QA, por ejemplo, que el servicio impida iniciar sesión. Una petición del flujo queda correlacionada entre respuesta y logs.
+- **Dependencia.** Backend #94 para la correlación, acceso a Azure Monitor y entorno de QA acordado.
+- **Primer paso.** Cotejar el PR, validar una señal disponible para el flujo en QA y registrar métrica, umbral, ventana de evaluación, severidad y destinatario del grupo de acción.
+- **Aceptación.** Un fallo controlado se refleja en el gráfico y dispara la regla. El destinatario recibe un aviso con el flujo afectado y qué revisar. Se muestra el mismo `X-Request-Id` en respuesta y logs y se comprueba que el flujo vuelve a funcionar.
+- **Evidencia.** Entorno, SHA del candidato y hora de Lima. Capturas sanitizadas del gráfico, la regla, el aviso, la petición correlacionada y el resultado de recuperación.
 
 ## H6-SER-03 · Actualizar la arquitectura final
 
