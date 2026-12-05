@@ -25,7 +25,8 @@ otros módulos cambia.
 | Gestión de clientes técnicos en `/clientes-servicio` y `/scopes` (FEAT-14, SPEC-19) | v2 2.1.0 | No. Son rutas de administración para `ADMIN_SISTEMA` |
 | Alta administrativa en `POST /scopes` (SPEC-19) | v2 2.2.0 | No. Requiere `integracion.gestionar` |
 | Permiso `integracion.gestionar` en el claim `permisos` de `ADMIN_SISTEMA` | SPEC-11 | No. `permisos` solo lleva permisos de este módulo |
-| Alta administrativa de personal `POST /api/v2/usuarios` (FEAT-13) | v2, sin cambios desde 2.0.0 | No. El alcance está en [decisiones del PO para H5](../../plan/hito-5/DECISIONES-PO.md) |
+| Alta administrativa de personal `POST /api/v2/usuarios` (FEAT-13) | v2, sin cambios de esquema desde 2.0.0 | No. El alcance está en [decisiones del PO para H5](../../plan/hito-5/DECISIONES-PO.md) |
+| Reemisión del enlace de activación (H6-SER-01, 5-dic) | v1 1.2.0 y v2 2.2.0, solo descripciones | No. Aclara que un alta sobre una cuenta de personal sin activar responde `201` con la misma cuenta y reemite el enlace, y que la recuperación de contraseña no sirve para cuentas sin activar |
 
 ## Verificar
 
