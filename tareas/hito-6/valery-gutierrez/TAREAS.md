@@ -6,7 +6,7 @@ UX, evidencia visual y resumen funcional.
 
 ## H6-VAL-01 · Verificar UX de Auditoría y activación
 
-**Estado** · Pendiente. **Prioridad** · P1. **Corte** · T−2.
+**Estado** · En curso: estado «antes» registrado en [VAL-01-UX](../../../docs/evidencia/h6/VAL-01-UX.md); el «después» espera DAV-02 y EVA-02. **Prioridad** · P1. **Corte** · T−2.
 
 - **Resultado.** Dos mejoras visibles con evidencias antes y después.
 - **Dependencia.** DAV-02 y EVA-02.
@@ -23,3 +23,4 @@ UX, evidencia visual y resumen funcional.
 - **Primer paso.** Completar el índice H6 con el último resultado comprobado por épica.
 - **Aceptación.** Resumen enlaza fuentes del candidato. Rendimiento H5 queda identificado por escenario y concurrencia; las mediciones pendientes se indican como tales.
 - **Evidencia.** Resumen, matriz de evidencias y enlaces listos para apertura en la defensa.
+
