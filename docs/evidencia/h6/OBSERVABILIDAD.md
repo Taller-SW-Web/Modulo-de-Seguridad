@@ -38,10 +38,18 @@ Tiempo hasta el aviso: unos 3 minutos desde el pico. Tiempo hasta la recuperaci�
 
 ### Capturas (sanitizadas)
 
-<!-- Pendiente de Sergio: sin direcciones de correo ni claves. -->
-- [ ] Gráfico de Azure Monitor con el pico de 401 (`img/SER-02-01-grafico.png`)
-- [ ] Alerta disparada y resuelta en el portal (`img/SER-02-02-alerta.png`)
-- [ ] Correo de la alerta y correo de resolución, con el destinatario tapado (`img/SER-02-03-correo.png`)
+Tomadas del portal de Azure el 6-dic; ninguna muestra correos ni claves.
+
+- [x] Gráfico de Azure Monitor: respuestas 401 de la pasarela en las últimas 4 horas, pico de 30 a las 18:25 (`img/SER-02-01-grafico.png`)
+- [x] Resumen de la alerta: `GatewayResponseCode = 401`, valor 30 frente al umbral 20, condición «Resuelto» (`img/SER-02-02-alerta.png`)
+- [x] Historial de la alerta: activada a las 18:27; el grupo `g7-seguridad-alertas` avisó a las 18:27 y a las 18:34; resuelta a las 18:34 (`img/SER-02-03-historial.png`)
+- [ ] Correo de la alerta y correo de resolución, con el destinatario tapado (`img/SER-02-04-correo.png`)
+
+![Pico de respuestas 401 en la pasarela](img/SER-02-01-grafico.png)
+
+![Resumen de la alerta g7-apim-rechazos](img/SER-02-02-alerta.png)
+
+![Historial de la alerta: activada, avisos y resolución](img/SER-02-03-historial.png)
 
 ## 2. Correlación de una petición (`X-Request-Id`)
 
