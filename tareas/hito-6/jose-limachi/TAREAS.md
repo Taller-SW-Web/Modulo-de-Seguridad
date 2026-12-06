@@ -6,10 +6,11 @@ Pruebas de punta a punta y respaldo de integración.
 
 ## H6-JLL-01 · Ejecutar E2E del candidato
 
-**Estado** · Pendiente. **Prioridad** · P1. **Corte** · T−2.
+**Estado** · En PR. **Prioridad** · P1. **Corte** · T−2.
 
+- **PR.** [frontend #34](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/34) (specs y fixtures E2E) y [backend #111](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/111) (`ref:` del checkout del job aislado).
 - **Resultado.** Alta, activación, auditoría y sesión probadas en el candidato.
-- **Dependencia.** CHR-01, EVA-01, DAV-02 y cuentas QA de DAV-01.
+- **Dependencia.** CHR-01 (Christian, `GET /api/v1/auditoria` sin issue ni PR), EVA-01 (PR #110 del backend), DAV-02 (PR #33 del frontend) y cuentas QA de DAV-01.
 - **Primer paso.** Reutilizar la suite existente y preparar fixtures para enlace vencido y permisos diferenciados.
 - **Aceptación.** Activación recuperable, visibilidad de Auditoría con permiso, denegación sin permiso y cierre de sesión verificados. Los casos omitidos quedan identificados.
 - **Evidencia.** Job Playwright, SHA y resultados de aceptación.
