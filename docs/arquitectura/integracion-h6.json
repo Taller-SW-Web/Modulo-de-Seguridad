@@ -33,7 +33,7 @@
           "apim",
           "auth"
         ],
-        "note": "Cada módulo pide su token con client_credentials por la pasarela, con su propia clave."
+        "note": "Los módulos pasan a la pasarela con su clave; mientras migran, la URL directa de Render sigue activa."
       },
       {
         "id": "retail",
@@ -103,7 +103,7 @@
       "id": "g5",
       "type": "backend",
       "label": "G5 Ventas",
-      "sublabel": "pedido y titular",
+      "sublabel": "por su gateway",
       "pos": [
         330,
         340
@@ -260,12 +260,14 @@
       "id": "g1bff-apim",
       "from": "g1bff",
       "to": "apim",
-      "label": "token"
+      "label": "token",
+      "variant": "dashed"
     },
     {
       "id": "g5-apim",
       "from": "g5",
-      "to": "apim"
+      "to": "apim",
+      "variant": "dashed"
     },
     {
       "id": "g4-apim",
@@ -276,7 +278,8 @@
     {
       "id": "otros-apim",
       "from": "otros",
-      "to": "apim"
+      "to": "apim",
+      "variant": "dashed"
     },
     {
       "id": "apim-auth",
@@ -310,8 +313,8 @@
       "dot": "amber",
       "title": "Condicional",
       "items": [
-        "Retail POS: decisión de David a T−5, 18:00",
-        "Eventos: entorno de RabbitMQ por confirmar"
+        "Retail POS: lo decide David a T−5",
+        "Pasarela en migración; RabbitMQ por confirmar"
       ]
     },
     {

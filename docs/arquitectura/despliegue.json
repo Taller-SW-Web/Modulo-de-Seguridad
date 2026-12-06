@@ -30,7 +30,7 @@
           "backend",
           "monitor"
         ],
-        "note": "Cada módulo llama con su clave de suscripción; APIM limita a 300/min y Azure Monitor mide."
+        "note": "Cada módulo puede llamar con su clave (hoy 30/min; 300/min con #109). La URL directa sigue activa."
       },
       {
         "id": "salidas",
@@ -115,7 +115,7 @@
       "id": "apim",
       "type": "security",
       "label": "API Management",
-      "sublabel": "Consumption · 300/min",
+      "sublabel": "30/min hoy · 300 con #109",
       "pos": [
         330,
         290
@@ -247,7 +247,7 @@
       "from": "modulos",
       "to": "apim",
       "label": "clave",
-      "variant": "security"
+      "variant": "dashed"
     },
     {
       "id": "apim-backend",
@@ -314,8 +314,9 @@
       "dot": "rose",
       "title": "Seguridad",
       "items": [
-        "APIM: clave por módulo, 300/min y CORS",
-        "Respaldo: URL directa de Render",
+        "APIM: clave por módulo y CORS",
+        "Límite: 30/min hoy; 300/min con #109",
+        "Módulos migrando: la URL directa de Render sigue activa",
         "JWT RS256, JWKS público"
       ]
     },
