@@ -13,7 +13,7 @@ Pruebas de punta a punta y respaldo de integración.
 - **Dependencia.** CHR-01 (Christian, `GET /api/v1/auditoria` sin issue ni PR), EVA-01 (PR #110 del backend), DAV-02 (PR #33 del frontend) y cuentas QA de DAV-01.
 - **Primer paso.** Reutilizar la suite existente y preparar fixtures para enlace vencido y permisos diferenciados.
 - **Aceptación.** Activación recuperable, visibilidad de Auditoría con permiso, denegación sin permiso y cierre de sesión verificados. Los casos omitidos quedan identificados.
-- **Evidencia.** Job Playwright, SHA y resultados de aceptación.
+- **Evidencia.** Job Playwright, SHA y resultados de aceptación. [Run 47613372765](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/actions/runs/47613372765) (06-dic-2026, backend `15b77aa`, frontend `b0e03ef`): **8 ✓ / 3 omitidos / 0 fallidos** — cierre de sesión ✓ y enlace vencido `410 ENLACE_EXPIRADO` ✓; omitidos por DAV-02 + CHR-01 los tres de Auditoría. Faltan activación recuperable (EVA-01) y visibilidad/denegación con permiso.
 
 ## H6-JLL-02 · Comprobar la evidencia de la integración A/B
 
