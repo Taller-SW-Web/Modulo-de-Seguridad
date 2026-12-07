@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Despliegue — Seguridad G7 (candidato H6)",
+    "output": "despliegue.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1200,
+      600
+    ],
+    "views": [
+      {
+        "id": "usuario",
+        "label": "Personas",
+        "focus": [
+          "usuarios",
+          "spa",
+          "backend",
+          "db"
+        ],
+        "note": "Una persona entra por la SPA; el backend en Render guarda en PostgreSQL de Supabase."
+      },
+      {
+        "id": "modulos",
+        "label": "Módulos por la pasarela",
+        "focus": [
+          "modulos",
+          "apim",
+          "backend",
+          "monitor"
+        ],
+        "note": "Cada módulo puede llamar con su clave (hoy 30/min; 300/min con #109). La URL directa sigue activa."
+      },
+      {
+        "id": "salidas",
+        "label": "Correo y eventos",
+        "focus": [
+          "backend",
+          "smtp",
+          "rabbit"
+        ],
+        "note": "OTP y enlaces salen por SMTP; los cambios de cuenta se publican en RabbitMQ."
+      },
+      {
+        "id": "entrega",
+        "label": "Entrega continua",
+        "focus": [
+          "ci",
+          "spa",
+          "backend"
+        ],
+        "note": "GitHub Actions prueba, revisa seguridad y despliega en Render desde develop."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "usuarios",
+      "type": "external",
+      "label": "Personas",
+      "sublabel": "clientes · personal",
+      "pos": [
+        330,
+        90
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "spa",
+      "type": "frontend",
+      "label": "SPA G7",
+      "sublabel": "React · sitio estático",
+      "pos": [
+        620,
+        90
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "ci",
+      "type": "cloud",
+      "label": "GitHub Actions",
+      "sublabel": "CI · seguridad · deploy",
+      "pos": [
+        960,
+        90
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "modulos",
+      "type": "external",
+      "label": "Backends G1–G6",
+      "sublabel": "una clave por módulo",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "apim",
+      "type": "security",
+      "label": "API Management",
+      "sublabel": "30/min hoy · 300 con #109",
+      "pos": [
+        330,
+        290
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "backend",
+      "type": "backend",
+      "label": "auth-service",
+      "sublabel": "Spring Boot · /api/v1",
+      "pos": [
+        620,
+        290
+      ],
+      "size": [
+        200,
+        72
+      ],
+      "tag": "X-Request-Id"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "SQL aplicado a mano",
+      "pos": [
+        960,
+        290
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "monitor",
+      "type": "cloud",
+      "label": "Azure Monitor",
+      "sublabel": "métricas · alerta",
+      "pos": [
+        330,
+        470
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "smtp",
+      "type": "external",
+      "label": "Proveedor SMTP",
+      "sublabel": "OTP · activación",
+      "pos": [
+        620,
+        470
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "rabbit",
+      "type": "messagebus",
+      "label": "RabbitMQ",
+      "sublabel": "seguridad.usuarios",
+      "pos": [
+        960,
+        470
+      ],
+      "size": [
+        190,
+        64
+      ],
+      "tag": "entorno por confirmar"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Render",
+      "wraps": [
+        "spa",
+        "backend"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Azure · g7-seguridad",
+      "wraps": [
+        "apim",
+        "monitor"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Supabase",
+      "wraps": [
+        "db"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "usuarios-spa",
+      "from": "usuarios",
+      "to": "spa",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "spa-backend",
+      "from": "spa",
+      "to": "backend",
+      "label": "REST · JWT",
+      "variant": "emphasis",
+      "labelAt": [
+        720,
+        200
+      ]
+    },
+    {
+      "id": "modulos-apim",
+      "from": "modulos",
+      "to": "apim",
+      "label": "clave",
+      "variant": "dashed"
+    },
+    {
+      "id": "apim-backend",
+      "from": "apim",
+      "to": "backend",
+      "label": "HTTPS"
+    },
+    {
+      "id": "backend-db",
+      "from": "backend",
+      "to": "db",
+      "label": "JDBC",
+      "labelAt": [
+        920,
+        345
+      ]
+    },
+    {
+      "id": "apim-monitor",
+      "from": "apim",
+      "to": "monitor",
+      "label": "métricas",
+      "labelAt": [
+        425,
+        416
+      ]
+    },
+    {
+      "id": "backend-smtp",
+      "from": "backend",
+      "to": "smtp",
+      "label": "SMTP",
+      "labelAt": [
+        720,
+        416
+      ]
+    },
+    {
+      "id": "backend-rabbit",
+      "from": "backend",
+      "to": "rabbit",
+      "label": "AMQP",
+      "variant": "dashed"
+    },
+    {
+      "id": "ci-backend",
+      "from": "ci",
+      "to": "backend",
+      "label": "deploy",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Entornos",
+      "items": [
+        "Render: SPA y backend desde develop",
+        "QA propio para ZAP: por confirmar (DAV-01)",
+        "SHA Live: los registra David al congelar"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Seguridad",
+      "items": [
+        "APIM: clave por módulo y CORS",
+        "Límite: 30/min hoy; 300/min con #109",
+        "Módulos migrando: la URL directa de Render sigue activa",
+        "JWT RS256, JWKS público"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Observabilidad",
+      "items": [
+        "X-Request-Id en respuesta y log",
+        "Alerta de Azure Monitor al correo del equipo"
+      ]
+    }
+  ]
+}
