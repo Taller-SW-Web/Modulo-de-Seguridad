@@ -163,3 +163,31 @@ Reglas:
 - Un cliente de prueba para la carga o para el módulo de configuración es un `client_id` nuevo y necesita la aprobación de Sergio.
 - Después de conceder, se repite Q3 y se comprueba la emisión. Solo se anotan `client_id`, scopes, audiencia y código HTTP.
 - Los grants aprobados que no están en `concesiones-servicio.sql` se añaden a ese archivo para que el repositorio refleje la base.
+
+## 4. Publicación desde Render al broker de G1 (07-dic-2026)
+
+G1 pidió verificar el **publisher del entorno desplegado** contra su broker de pruebas, con
+el consumidor de Marketplace activo, para cerrar la integración asincrónica con eventos
+reales de Render.
+
+- **Cambio:** solo la variable `SPRING_RABBITMQ_ADDRESSES` del servicio en Render, apuntada
+  temporalmente al broker de pruebas de G1 (`beaver…`, vhost `gdppuvle`). Sin cambios de
+  código, rama ni SHA.
+- **Limitación del broker:** es CloudAMQP en plan compartido; no permite usuarios con
+  permisos separados. G7 usó la credencial de la instancia, no un usuario de solo
+  publicación.
+- **Ventana:** 07-dic-2026, aproximadamente 15:13–15:34 (America/Lima).
+- **Verificación:** `usuario.creado` con `eventoId`
+  `71cec279-9f41-4cf2-adc2-a19bd786aec0`, publicado desde Render a las 20:18:53 UTC
+  (15:18:53 Lima). G1 confirmó el procesamiento a las 20:18:54.534 UTC con la traza
+  `security_user_event_processed` (`processedTotal: 1`) y el mismo `eventoId`, sin
+  consultar ni alterar la cola a mano.
+- **Reversión:** se restauró la URI original; Render quedó conectado al broker propio y
+  `/actuator/health` respondió `UP`.
+- **Nota de seguridad:** la credencial de G1 se compartió por canal privado y G1 la rota
+  al cerrar la ventana. Este documento no incluye URI, usuario ni contraseña.
+
+Mientras dure una ventana como esta, **todos** los eventos del servicio desplegado se
+publican en el broker de destino: hay que coordinar el inicio, avisar a los consumidores y
+revertir al terminar. La variable correcta es `SPRING_RABBITMQ_ADDRESSES`
+(no `RABBITMQ_URL`, que el servicio ignora).
