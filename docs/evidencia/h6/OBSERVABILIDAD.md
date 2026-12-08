@@ -18,6 +18,7 @@
 | Severidad | 2 (advertencia) |
 | Regla | `g7-apim-rechazos`, con resolución automática |
 | Destinatario | Grupo de acción `g7-seguridad-alertas`, correo del equipo (PO). La dirección no se publica |
+| Texto del aviso | La descripción de la regla viaja en el correo y dice el **flujo afectado** (llamadas de los módulos por la pasarela, rechazadas con 401) y **qué revisar**: que el módulo envíe `Ocp-Apim-Subscription-Key` y su suscripción siga activa, las métricas por `GatewayResponseCode` y, si el 401 viene del backend, los logs de Render por `X-Request-Id`. Se completó el 7-dic, después de la ejecución controlada |
 | Costo | Una serie de tiempo: unos USD 0.10 al mes del crédito Azure for Students. El grupo de acción y los correos son gratuitos. Se elimina después de la sustentación |
 
 ### Ejecución controlada
