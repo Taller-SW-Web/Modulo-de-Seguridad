@@ -16,14 +16,15 @@ Alta y activación de cuentas; apoyo al POS si se habilita.
 - **Comprobado en Render (6-dic).** Ensayo manual de David, registrado en la [evidencia H6](../../../docs/evidencia/h6/README.md#reemisión-del-enlace-de-personal) (docs #138): mismo UUID al repetir el alta, primer enlace rechazado con «Este enlace ya se usó» y segundo enlace aceptado, con la cuenta **Activa**.
 - **Cubierto en CI.** La recuperación de un enlace vencido y el `409` de una cuenta ya activa, en la suite de PostgreSQL. 1261/1261 pruebas y [CI del merge](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/actions/runs/47735708431) en verde.
 - **Especificación.** ESC-03.14 y ESC-03.15 de [SPEC-03](../../../specs/funcionales/SPEC-03-alta-consulta-cuentas.md).
-- **Pendiente.** Adjuntar la captura sin URL ni token.
+- **Captura.** Las dos altas con el mismo identificador, sin URL ni token, en [EVA-ACTIVACION](../../../docs/evidencia/h6/EVA-ACTIVACION.md).
 
 ## H6-EVA-02 · Mejorar la UX de activación y apoyar el alta POS
 
-**Estado** · Pendiente. **Prioridad** · P1 · apoyo POS condicionado. **Corte** · T−3.
+**Estado** · En PR ([frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36)). **Prioridad** · P1 · apoyo POS condicionado. **Corte** · T−3.
 
 - **Resultado.** La SPA indica cómo recuperar un enlace vencido y Retail recibe apoyo de alta si confirma la prueba.
 - **Dependencia.** EVA-01, VAL-01 y corte de DAV-03 para POS.
 - **Primer paso.** Abrir la pantalla de activación en QA y documentar mensaje actual. Alinear el nuevo texto con el camino autorizado.
 - **Aceptación.** Antes y después comprobados. Si Retail entra, el alta asistida devuelve el UUID sin cambiar el contrato ni exponer información fuera de lo previsto.
 - **Evidencia.** PR de interfaz y capturas sanitizadas; evidencia POS cuando corresponda.
+- **Avance (8-dic).** Mensajes, salidas y accesibilidad de la activación, y ayuda de reenvío en el alta. Antes y después en [EVA-ACTIVACION](../../../docs/evidencia/h6/EVA-ACTIVACION.md). Faltan la revisión, el despliegue y las capturas del «después».
