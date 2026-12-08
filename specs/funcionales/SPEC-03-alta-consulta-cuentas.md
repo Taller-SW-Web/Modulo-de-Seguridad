@@ -9,7 +9,7 @@
 | **Hito objetivo** | Hito 3 (Sem. 8) |
 | **Estado** | ✅ Aprobada |
 | **Aprobada por** | Sergio Alejandro Osorio Montenegro (Product Owner), 2 de octubre de 2026 |
-| **Actualizada** | 6-dic-2026: RF-03.5, ESC-03.3, ESC-03.14 y ESC-03.15, reemisión del enlace de activación (H6-EVA-01). Decisión del PO del 28-nov ([#127](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/127)), contrato en [#130](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/130); texto pendiente de revisión del PO |
+| **Actualizada** | 6-dic-2026: RF-03.5, ESC-03.3, ESC-03.14 y ESC-03.15, reemisión del enlace de activación (H6-EVA-01). Decisión del PO del 28-nov ([#127](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/127)), contrato en [#130](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/130); aprobada por el PO el 7-dic-2026 |
 
 > **Origen histórico (20-sep; no gobierna el reparto vigente).** Sale de dividir la antigua SPEC-01 «Registro y gestión de usuarios» el 20 de septiembre, por indicación del profesor: una spec por función. Pasa a Christian porque es el backend del panel de administración que ya tenía asignado. La equivalencia de números está en [`../trazabilidad.md`](../trazabilidad.md) §1.
 
@@ -183,7 +183,7 @@ condiciones límite, de error o de seguridad.
 
 **Cuando** envía `POST /api/v2/usuarios` con el correo de esa cuenta.
 
-**Entonces** el sistema no crea otra cuenta: responde `201` con la misma (mismo `id`, sigue pendiente), envía un enlace nuevo válido 72 horas y registra `USUARIO_CREADO` con `reemision: true`. Los nombres, apellidos y rol del pedido se ignoran, para que el alta no cambie el rol de una cuenta existente. No se publica ningún evento.
+**Entonces** el sistema no crea otra cuenta: responde `201` con la misma (mismo `id`, sigue pendiente), envía un enlace nuevo válido 72 horas y registra `USUARIO_CREADO` con `"reemision": "true"` en el detalle. Los nombres, apellidos y rol del pedido se ignoran, para que el alta no cambie el rol de una cuenta existente. No se publica ningún evento.
 
 ### ESC-03.15 Activación con un enlace reemplazado *(caso borde de seguridad)*
 
