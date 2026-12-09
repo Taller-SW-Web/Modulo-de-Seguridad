@@ -2,7 +2,7 @@
 
 [Índice H6](README.md) · [Tablero de Sergio](../../../tareas/hito-6/sergio-osorio/TAREAS.md#h6-ser-02--verificar-correlación-y-alerta) · [Rúbrica](../../../plan/hito-6/RUBRICA.md)
 
-**Estado:** alerta **verificada** el 6-dic-2026. Correlación `X-Request-Id` **pendiente** del backend #94.
+**Estado:** alerta **verificada** el 6-dic-2026: el historial de Azure acredita el disparo, la acción del grupo y la resolución. **Falta adjuntar** el correo recibido, con el destinatario oculto, y **comprobar** el texto ampliado del aviso en una ejecución posterior. Correlación `X-Request-Id` **desplegada** el 9-dic (backend #94); falta registrar la evidencia.
 
 ## 1. Alerta de la pasarela
 
@@ -18,7 +18,7 @@
 | Severidad | 2 (advertencia) |
 | Regla | `g7-apim-rechazos`, con resolución automática |
 | Destinatario | Grupo de acción `g7-seguridad-alertas`, correo del equipo (PO). La dirección no se publica |
-| Texto del aviso | La descripción de la regla viaja en el correo y dice el **flujo afectado** (llamadas de los módulos por la pasarela, rechazadas con 401) y **qué revisar**: que el módulo envíe `Ocp-Apim-Subscription-Key` y su suscripción siga activa, las métricas por `GatewayResponseCode` y, si el 401 viene del backend, los logs de Render por `X-Request-Id`. Se completó el 7-dic, después de la ejecución controlada |
+| Texto del aviso | La descripción de la regla viaja en el correo y dice el **flujo afectado** (llamadas de los módulos por la pasarela, rechazadas con 401) y **qué revisar**: que el módulo envíe `Ocp-Apim-Subscription-Key` y su suscripción siga activa, las métricas por `GatewayResponseCode` y, si el 401 viene del backend, los logs de Render por `X-Request-Id`. Se completó el 7-dic, después de la ejecución controlada, así que **queda por comprobar** en una ejecución posterior que el correo lo traiga |
 | Costo | Una serie de tiempo: unos USD 0.10 al mes del crédito Azure for Students. El grupo de acción y los correos son gratuitos. Se elimina después de la sustentación |
 
 ### Ejecución controlada
@@ -32,10 +32,10 @@
 | Hora de Lima (6-dic-2026) | Hecho | Fuente |
 |---|---|---|
 | 18:25 | La métrica registra **30** respuestas 401 en un minuto (antes: 0 a 4 por minuto) | Azure Monitor, `Requests` por minuto |
-| 18:27:44 | La regla pasa a **Fired** (sev 2) y el grupo de acción envía el correo | Alerts Management |
-| 18:34:12 | La regla pasa a **Resolved** sola: la ventana de 5 minutos ya no supera el umbral, y llega el correo de resolución | Alerts Management |
+| 18:27:44 | La regla pasa a **Fired** (sev 2) y el historial registra la acción del grupo `g7-seguridad-alertas` | Alerts Management |
+| 18:34:12 | La regla pasa a **Resolved** sola: la ventana de 5 minutos ya no supera el umbral, y el historial registra el aviso de resolución del grupo | Alerts Management |
 
-Tiempo hasta el aviso: unos 3 minutos desde el pico. Tiempo hasta la recuperación: unos 6,5 minutos desde el disparo.
+El historial acredita que el grupo de acción actuó; el correo recibido todavía no se adjunta como evidencia. Tiempo hasta el aviso: unos 3 minutos desde el pico. Tiempo hasta la recuperación: unos 6,5 minutos desde el disparo.
 
 ### Capturas (sanitizadas)
 
@@ -44,7 +44,7 @@ Tomadas del portal de Azure el 6-dic; ninguna muestra correos ni claves.
 - [x] Gráfico de Azure Monitor: respuestas 401 de la pasarela en las últimas 4 horas, pico de 30 a las 18:25 (`img/SER-02-01-grafico.png`)
 - [x] Resumen de la alerta: `GatewayResponseCode = 401`, valor 30 frente al umbral 20, condición «Resuelto» (`img/SER-02-02-alerta.png`)
 - [x] Historial de la alerta: activada a las 18:27; el grupo `g7-seguridad-alertas` avisó a las 18:27 y a las 18:34; resuelta a las 18:34 (`img/SER-02-03-historial.png`)
-- [ ] Correo de la alerta y correo de resolución, con el destinatario tapado (`img/SER-02-04-correo.png`)
+- [ ] **Pendiente de adjuntar:** correo de la alerta y correo de resolución, con el destinatario oculto (`img/SER-02-04-correo.png`)
 
 ![Pico de respuestas 401 en la pasarela](img/SER-02-01-grafico.png)
 
@@ -54,7 +54,7 @@ Tomadas del portal de Azure el 6-dic; ninguna muestra correos ni claves.
 
 ## 2. Correlación de una petición (`X-Request-Id`)
 
-**Pendiente.** Depende del backend #94 (registro de peticiones con número de seguimiento), que espera revisión. Cuando esté desplegado se registra aquí una petición con el mismo `X-Request-Id` en la respuesta y en el log de Render, con SHA y hora de Lima.
+**Desplegada; evidencia pendiente.** El backend #94 (registro de peticiones con número de seguimiento) se fusionó y desplegó en Render el 9-dic-2026 (`develop` `bd605e4`). Una prueba manual sobre `GET /api/v1/auth/.well-known/jwks.json` devolvió en la respuesta el mismo `X-Request-Id` enviado, y uno generado cuando no se envía. Falta registrar aquí la línea del log de Render con ese mismo número, con hora de Lima.
 
 ## Cómo repetirlo en el ensayo
 
