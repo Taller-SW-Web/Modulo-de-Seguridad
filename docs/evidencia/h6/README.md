@@ -1,18 +1,30 @@
 # H6 · Registro de evidencia
 
-**Corte inicial:** pendiente de las ejecuciones H6. Este índice parte del [plan](../../../plan/hito-6/README.md) y de la [rúbrica](../../../plan/hito-6/RUBRICA.md). Las referencias del H5 sirven de antecedente. Cada resultado H6 lleva su propia fecha, entorno y versión.
+Este índice parte del [plan](../../../plan/hito-6/README.md) y de la [rúbrica](../../../plan/hito-6/RUBRICA.md). Cada resultado conserva la fecha, el entorno y la versión de su ejecución.
 
 | Evidencia | Responsable | Condición para acreditarla | Estado inicial |
 |---|---|---|---|
 | [Demo final](../../../plan/hito-6/GUION-SUSTENTACION.md) | David | Ensayo completo con alta, reemisión, rol, bloqueo, eventos consultables y 403 sin permiso. Captura o grabación sanitizada. | Pendiente |
-| Auditoría administrativa | David y Christian | Consulta y permisos verificados en QA con eventos realmente persistidos. | Pendiente |
-| [Integraciones reales](INTEGRACION.md) | David y Jose Luis | Pedido cotejado G1/G5 y sesiones A/B. Retail se incorpora con prueba de POS en la ventana acordada. | Pendiente H6 |
+| Auditoría administrativa | David y Christian | Consulta y permisos en el despliegue candidato con eventos persistidos. | Asignación de rol, bloqueo y desbloqueo comprobados en Render. `403` reportado por David. |
+| [Integraciones reales](INTEGRACION.md) | David y Jose Luis | Pedido cotejado G1/G5 con evidencia A/B de H5. Retail se incorpora si se habilita su ventana. | A/B cerrado con evidencia H5. |
 | Seguridad | Juan José y Jose Luis | SHA del candidato, ejecuciones de CI, informe dinámico de QA y resultados de controles en ejecución. | Pendiente |
 | UX | Valery y Eva | Dos mejoras visibles con capturas antes/después y resultados de teclado, estados vacíos y errores. | Pendiente |
 | Observabilidad y alertas ([H6-SER-02](../../../tareas/hito-6/sergio-osorio/TAREAS.md#h6-ser-02--verificar-correlación-y-alerta)) | Sergio | Ejecución controlada en QA con gráfico de Azure Monitor, regla disparada, aviso recibido, mismo `X-Request-Id` en respuesta y log, y recuperación del flujo. | Pendiente |
 | Arquitectura | Sergio y Jose Luis | Diagramas revisados con el recorrido, el entorno y la versión final. | Pendiente |
 | [Resumen funcional](RESUMEN-FUNCIONAL.md) | Valery | Estado por épica y enlace a la evidencia de la versión candidata. | Pendiente de actualización |
 | Contribuciones GitHub | Todo el equipo | Tarea, PR revisado, ejecución y evidencia por integrante. | Pendiente |
+
+## Ensayo de Auditoría en Render
+
+El 6 de diciembre de 2026 se verificó el acceso al panel desde la cuenta, el filtro por acción y los eventos de bloqueo (18:27) y desbloqueo (18:30), hora de Lima. El operador reportó el `403` de la API con la sesión sin el permiso. A las 22:27 de Lima, David comprobó en el panel el evento `ROL_ASIGNADO` para la cuenta de prueba del ensayo de reemisión. El filtro por cuenta y acción mostró un resultado **Correcto**, con actor, cuenta afectada y rol `VENDEDOR` en el detalle.
+
+David reportó estos SHA activos en Render para el ensayo: [frontend `91522f3`](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/commit/91522f34504974e8e7910de17c0faaccb8b4bab1) y [backend `b2ea489`](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/commit/b2ea489c8c2836265c75b3f8ce8ed497c485a521). El registro del candidato final debe cotejar sus propios checks y versiones.
+
+## Reemisión del enlace de personal
+
+El CI del merge de [backend #110](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/110) verificó el SHA `f16b806` activo en Render a las 21:36 del 6 de diciembre de 2026 (Lima). El smoke y el E2E se completaron correctamente. La suite de PostgreSQL cubre la reemisión con el mismo UUID y el caso del enlace vencido. [CI del merge](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/actions/runs/47735708431)
+
+**Ensayo manual en Render verificado por David.** Repitió el alta administrativa de una cuenta de personal de prueba pendiente y ambas respuestas en pantalla mostraron el mismo UUID. Tras reemitir, el enlace anterior mostró «Este enlace ya se usó». El enlace nuevo activó la cuenta y el detalle administrativo confirmó el estado **Activa**. El ensayo manual acredita la invalidación inmediata tras reemitir. La recuperación de un enlace vencido está cubierta en CI.
 
 ## Ficha para registrar una ejecución
 

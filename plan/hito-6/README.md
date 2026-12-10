@@ -10,7 +10,7 @@ David conduce la entrega, concentra los bloqueantes, coordina con los otros mód
 |---|---|---|
 | P1 | Auditoría de solo lectura con consulta paginada, filtros, detalle y acceso desde una cuenta. La API aplica `auditoria.ver` y registra la consulta. | David (SPA) y Christian (backend) |
 | P1 | Alta recuperable. Una cuenta de personal pendiente sin términos aceptados puede recibir otro enlace con el mismo UUID, el anterior queda inválido y el nuevo activa la cuenta. La SPA orienta al titular al vencer. | Eva, con decisión de Sergio |
-| P1 | Integración real de identidad G7 con Marketplace y Ventas. Dos sesiones consultan un pedido de prueba existente. Se comprueba acceso del titular y denegación para la segunda cuenta. | David, con Jose Luis |
+| P1 | Integración real de identidad G7 con Marketplace y Ventas. La sustentación presenta la prueba A/B acreditada en H5, con su fecha, entorno y resultado. | David, con Jose Luis |
 | P1 | CI de seguridad, análisis dinámico pasivo en QA propio, trazabilidad de una petición y una alerta que llegue al equipo. | Juan José, Jose Luis y Sergio |
 | P2 → P1 | Búsqueda por documento y alta asistida en el POS de Retail. Se activa como P1 si G4 confirma operadores, entorno y ventana antes de **T−5 a las 18:00 de Lima**. | David, con Eva |
 
@@ -20,9 +20,9 @@ El incremento de Auditoría entrega la consulta de [SPEC-13](../../specs/funcion
 
 | Corte | Resultado esperado | Entrega que desbloquea |
 |---|---|---|
-| T−7 a T−6 | SHA Live frontend y backend, acceso QA, cuentas de prueba, ventanas G1/G5 y propuesta de G4. | Sergio resuelve decisiones de contrato. Christian entrega un ejemplo de respuesta para que David avance la SPA en paralelo. |
-| T−5 | Auditoría en integración. Primera revisión de seguridad. Sergio comprueba disponibilidad de la regla de alerta. | David decide si Retail pasa a P1. Si G4 no confirma, prioriza la repetición G1/G5. |
-| T−4 a T−3 | Auditoría y activación listas para revisión. Ejecución conjunta G1/G5 y Retail si se activó. | Jose Luis verifica escenarios y Valery recoge evidencia UX. |
+| T−7 a T−6 | SHA Live frontend y backend, acceso QA, cuentas de prueba y propuesta de G4. | Sergio resuelve decisiones de contrato. Christian entrega un ejemplo de respuesta para que David avance la SPA en paralelo. |
+| T−5 | Auditoría en integración. Primera revisión de seguridad. Sergio comprueba disponibilidad de la regla de alerta. | David decide si Retail pasa a P1. Con la prueba A/B cerrada, prioriza el candidato. |
+| T−4 a T−3 | Auditoría y activación listas para revisión. Evidencia A/B de H5 enlazada y ejecución Retail si se activó. | Jose Luis verifica escenarios y Valery recoge evidencia UX. |
 | T−2 | Congelar alcance, desplegar el candidato, verificar sus SHA y repetir smoke, E2E y controles de seguridad. | David resuelve bloqueantes del candidato y deja identificada la versión anterior. |
 | T−1 | Ensayo completo con capturas de respaldo, enlaces probados y rúbrica vinculada a evidencias. | Valery entrega el resumen funcional y David prepara la subida. |
 | T | Demostración final y publicación de la entrega. | David opera la entrega. Cada integrante conoce su contribución y su evidencia. |
