@@ -1,16 +1,16 @@
 # H6-VAL-01 · UX de Auditoría y activación
 
 **Responsable:** Valery Gutiérrez. **Revisa:** Eva.
-**Estado:** En curso. «Antes» de ambos recorridos y «después» de Auditoría registrados; falta el «después» de activación, que depende de H6-EVA-02.
+**Estado:** Verificada. «Antes» y «después» de ambos recorridos registrados; las dos mejoras quedan acreditadas con capturas.
 [Tablero](../../../tareas/hito-6/valery-gutierrez/TAREAS.md#h6-val-01--verificar-ux-de-auditoría-y-activación) · [Registro H6](README.md)
 
 ## Entorno
 
 | Dato | «Antes» | «Después» de Auditoría |
 |---|---|---|
-| Fecha y hora | 5-dic-2026, 19:55 (Lima) | 7-dic-2026, 23:41 y 9-dic-2026, 11:42 (Lima) |
+| Fecha y hora | 5-dic-2026, 19:55 (Lima) | Auditoría: 7-dic-2026, 23:41 y 9-dic-2026, 11:42. Activación: 10-dic-2026, 12:35 (Lima) |
 | Entorno | SPA desplegada en https://g7-seguridad-spa.onrender.com | Igual |
-| Versión | Bundle `index-BGFotA_0.js` | Bundle `index-ChOd2epN.js`, con el panel de [frontend #33](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/33) y la consulta de [backend #112](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/112). SHA del candidato por confirmar (H6-DAV-05) |
+| Versión | Bundle `index-BGFotA_0.js` | Auditoría: bundle `index-ChOd2epN.js`. Activación: bundle `index-XwuVfK7-.js`, con [frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36) (H6-EVA-02). Panel de [frontend #33](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/33) y la consulta de [backend #112](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/112). SHA del candidato por confirmar (H6-DAV-05) |
 | Datos | Sin cuentas reales. La activación se abrió sin token y con un token sintético; no se envió ninguna activación | Cuenta de prueba `+carga1` (rol CLIENTE) y cuenta administrativa del equipo. Las capturas solo muestran la cuenta de prueba; no se modificó ninguna cuenta |
 
 ## Recorrido 1 · Activación de cuenta (`/activar-cuenta`)
@@ -27,7 +27,14 @@
 
 ### Después
 
-**Pendiente de H6-EVA-02.** La reemisión ya está fusionada en el backend ([#110](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/110)), pero al 9-dic el texto de la SPA sigue remitiendo al administrador. Se capturará cuando Eva publique el texto final.
+| Caso | Qué se observa | Resultado | Captura |
+|---|---|---|---|
+| Enlace incompleto (sin token) | «El enlace está incompleto. Ábrelo de nuevo desde el correo «Activa tu cuenta». Si ya no lo tienes, pide al administrador de la plataforma que te envíe otro.» y el enlace «Ir a iniciar sesión» | Mejora: el estado ya tiene salida y explica cómo recuperar el enlace | [incompleto](img/VAL-01-despues-activacion-incompleto.jpg) |
+| Carga inicial | Muestra «Cargando las reglas de contraseña…» mientras llegan; ya no aparece el aviso de error cuando la carga termina bien | Mejora | [formulario](img/VAL-01-despues-activacion-formulario.jpg) |
+| Envío vacío | El foco pasa al campo «Contraseña», con su error visible y un recuadro de foco oscuro. Los campos con error llevan `aria-invalid="true"` | Mejora: se ve y se anuncia dónde corregir | [errores y foco](img/VAL-01-despues-activacion-errores-foco.jpg) |
+| Botones de mostrar | «Mostrar contraseña» y «Mostrar confirmación», ambos en español | Mejora | — |
+| Enlace vencido (texto en el código de `develop`) | «Este enlace venció: los enlaces de activación duran 72 horas. Pide al administrador de la plataforma que te envíe uno nuevo; te llegará al mismo correo.» | Mejora: indica el camino de recuperación que habilitó la reemisión (backend #110). El caso con un enlace vencido real está cubierto en CI | Sin captura: requiere un enlace vencido |
+| Enlace reemplazado | «Este enlace ya se usó o fue reemplazado por uno más reciente. Si ya activaste tu cuenta, inicia sesión. Si no, abre el último correo «Activa tu cuenta» que recibiste.» | Mejora: cubre el enlace anterior a una reemisión | — |
 
 ## Recorrido 2 · Auditoría administrativa (`/admin/auditoria`)
 
@@ -52,9 +59,9 @@ La pantalla no existía en la SPA: las rutas de administración eran usuarios, a
 ## Mejoras acreditadas
 
 1. **Auditoría disponible y guiada (verificada).** Antes no existía la pantalla. Ahora la cuenta administrativa consulta eventos reales con estados de vacío y sin resultados que indican qué hacer, el acceso desde una cuenta conserva el filtro y una cuenta sin permiso ve un aviso claro sin datos.
-2. **Activación con camino de recuperación (pendiente de H6-EVA-02).** Se verifica con la captura «después» del enlace vencido o incompleto cuando el texto final esté en la SPA.
+2. **Activación con camino de recuperación (verificada).** Antes el enlace incompleto no tenía salida y el vencido solo remitía al administrador. Ahora ambos explican cómo conseguir un enlace nuevo, el incompleto ofrece «Ir a iniciar sesión» y, al enviar con errores, el foco va al primer campo inválido con `aria-invalid`.
 
 ## Observaciones para el equipo
 
 - **Auditoría:** mostrar el mensaje de «Cuenta afectada» junto al campo e indicar que se espera el UUID; mostrar el correo además del UUID en actor y cuenta; evitar el recorte de la etiqueta de resultado y del detalle en anchos angostos; añadir «Volver a Mi cuenta» en el aviso de acceso restringido.
-- **Activación:** dar salida al enlace incompleto; mover el foco al primer campo con error y marcar `aria-invalid`; traducir «Toggle password visibility».
+- **Activación:** las observaciones del «antes» quedaron resueltas con H6-EVA-02.
