@@ -1,8 +1,8 @@
 # H6-EVA-01 y H6-EVA-02 · Enlace de activación recuperable
 
 **Responsable:** Eva Lucía Moreno Zevallos. **Revisa:** Valery.
-**Estado:** reemisión comprobada en Render. Faltan las capturas del «después» de la pantalla, que
-dependen del despliegue del [frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36).
+**Estado:** reemisión y pantalla nueva comprobadas en Render. Solo falta la captura del enlace
+vencido, que se puede tomar desde el 11-dic a las 18:00.
 [Tablero](../../../tareas/hito-6/eva-moreno/TAREAS.md) · [Registro H6](README.md)
 
 ## Reemisión del enlace (H6-EVA-01)
@@ -40,12 +40,28 @@ Criterio de rúbrica: interfaz de usuario y UX. Aplica las mejoras que anotó Va
 
 En el alta de personal, una línea nueva explica al administrador cómo reenviar el enlace.
 
-**Automatizado:** 232/232 pruebas del frontend en local.
+**Automatizado:** 232/232 pruebas del frontend y CI en verde en el
+[frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36), aprobado por
+Luis.
 
-**Pendiente en el despliegue:**
-- capturas del enlace ya usado, del incompleto y del envío con errores;
-- captura del enlace vencido, con el segundo enlace de la cuenta de arriba, que vence el 11-dic
-  cerca de las 18:00.
+### «Después» en Render
+
+| Dato | Valor |
+|---|---|
+| Entorno | SPA en Render con el [frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36) (merge `e7947a8`). El bundle servido, `index-XwuVfK7-.js`, contiene los textos nuevos |
+| Momento y operadora | 10-dic-2026, de 10:36 a 10:37 (Lima). Eva |
+| Datos | Sin cuentas reales: la página se abrió sin token y con un token inventado (`x`). No se activó ninguna cuenta |
+
+| Caso | Resultado | Captura |
+|---|---|---|
+| Enlace incompleto | Explica qué hacer y ofrece «Ir a iniciar sesión» | ![](img/EVA-02-01-enlace-incompleto.png) |
+| Envío vacío | El foco queda en «Contraseña», con contorno oscuro y los errores bajo cada campo | ![](img/EVA-02-02-errores-foco.png) |
+| Enlace ya usado o reemplazado (token inventado) | «…o fue reemplazado por uno más reciente…», con la salida al login | ![](img/EVA-02-03-enlace-reemplazado.png) |
+
+Las capturas del «antes» son las de Valery en [VAL-01-UX](VAL-01-UX.md).
+
+**Pendiente:** la captura del enlace vencido, con el segundo enlace de la cuenta de la sección
+anterior, que vence el 11-dic cerca de las 18:00.
 
 ## Límites
 
