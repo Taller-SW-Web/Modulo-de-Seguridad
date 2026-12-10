@@ -446,6 +446,14 @@ paths:
         contraseña y acepta los términos en `POST /api/v1/auth/activar-cuenta`; solo
         entonces pasa a `ACTIVO` y se publica `usuario.creado`.
 
+        **Reemisión del enlace:** si el correo es de una cuenta de personal
+        `PENDIENTE_VERIFICACION` que nunca aceptó los términos, no se crea otra
+        cuenta: se envía un enlace nuevo de 72 horas, el anterior queda
+        invalidado y se responde `201` con esa misma cuenta. Los nombres,
+        apellidos y rol del pedido se ignoran, así que el alta no cambia el rol
+        de una cuenta existente. Con cualquier otra cuenta (activa, registro
+        público pendiente o dada de baja) responde `409`.
+
         Revisión estricta v2: rol opcional entre cinco roles; CLIENTE y contraseña inicial no admitidos. Activación permanece en POST /api/v1/auth/activar-cuenta.
       requestBody:
         required: true
@@ -461,7 +469,7 @@ paths:
                   apellidos: Prueba
       responses:
         '201':
-          description: Cuenta creada en `PENDIENTE_VERIFICACION`; enlace de activación enviado
+          description: Cuenta creada en `PENDIENTE_VERIFICACION`, o enlace reemitido a una cuenta de personal sin activar; enlace de activación enviado
           content:
             application/json:
               schema:
