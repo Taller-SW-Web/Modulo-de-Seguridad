@@ -9,7 +9,7 @@
 
 | Épica | Capacidad demostrable | Último resultado comprobado | Límites conocidos | Validación H6 |
 |---|---|---|---|---|
-| EP-01 · Registro y gestión de usuarios | Alta de personal con activación por enlace; baja y reactivación | H5: [Alta de personal y activación](../h5/FEAT-13.md) · [Baja y reactivación](../h5/FEAT-02.md) | La SPA todavía remite al administrador cuando el enlace vence (mejora de texto en H6-EVA-02) | Reemisión fusionada ([backend #110](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/110)) y [ensayada en Render](README.md#reemisión-del-enlace-de-personal): mismo UUID, el enlace anterior queda «ya usado» y el nuevo activa la cuenta. El enlace vencido está cubierto en CI |
+| EP-01 · Registro y gestión de usuarios | Alta de personal con activación por enlace; baja y reactivación | H5: [Alta de personal y activación](../h5/FEAT-13.md) · [Baja y reactivación](../h5/FEAT-02.md) | | Reemisión fusionada ([backend #110](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/110)) y [ensayada en Render](README.md#reemisión-del-enlace-de-personal): mismo UUID, el enlace anterior queda «ya usado» y el nuevo activa la cuenta. El enlace vencido está cubierto en CI. La SPA ya indica cómo pedir un enlace nuevo ([frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36)), verificado en [VAL-01](VAL-01-UX.md#recorrido-1--activación-de-cuenta-activar-cuenta) |
 | EP-02 · Autenticación y sesiones | Ingreso, renovación y cierre de sesión; token de acceso cifrado opcional | H5: [Playwright contra Render](../h5/FEAT-12.md) · [Token cifrado](../h5/FEAT-16.md) | Rendimiento del ingreso bajo concurrencia: ver la sección de rendimiento | Pendiente: ingreso y cierre en el candidato |
 | EP-03 · Credenciales | Cambio y recuperación de contraseña | H4: [Acceso y recuperación con Marketplace](../h4/FEAT-11.md) | | Pendiente: registrar el recorrido de la defensa |
 | EP-04 · Segundo factor | Activación de MFA y casos negativos | H5: [Segundo factor y casos negativos](../h5/FEAT-07.md) | | Pendiente: MFA del administrador en el ensayo |
@@ -54,5 +54,4 @@ Comentario de la sustentación H5: para la entrega final se pidió una herramien
 - SHA y entorno del candidato en cada fila H6.
 - SHA del candidato final y resultado de seguridad (CI y análisis dinámico, H6-JJC).
 - Enlace definitivo de observabilidad cuando se fusione el docs #141.
-- Mejora de texto de activación en la SPA (H6-EVA-02).
 - Enlaces probados para abrir en la defensa.
