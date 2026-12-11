@@ -112,6 +112,7 @@ que no entran.
 - **Mientras tanto se declara como límite** en la evidencia de FEAT-13. La demostración usa una
   cuenta de prueba dada de alta poco antes, con el enlace vigente. Si el enlace vence, se da de alta
   otra cuenta de prueba con un correo distinto. No se borran registros a mano en la base de datos.
+- **Hecho en H6:** implementado en el backend #110 (H6-EVA-01) y verificado en Render el 6-dic-2026.
 
 ### Persistencia de la sesión al recargar
 

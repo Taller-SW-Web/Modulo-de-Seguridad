@@ -92,6 +92,10 @@ es una entrega P1). En H5 se declara como límite: la demostración usa una cuen
 alta poco antes, con el enlace vigente. Si el enlace vence, se da de alta otra cuenta de prueba con
 un correo distinto; no se borran registros a mano en la base de datos.
 
+**Actualización H6:** la opción 1 se implementó en el [backend #110](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/110)
+(H6-EVA-01) y se verificó en Render el 6-dic-2026; la evidencia está en
+[`docs/evidencia/h6/README.md`](../h6/README.md#reemisión-del-enlace-de-personal).
+
 ## Límites
 
 - **No se recorrieron en el despliegue:** el alta **sin rol** (UI-11.4), el `409` por correo
