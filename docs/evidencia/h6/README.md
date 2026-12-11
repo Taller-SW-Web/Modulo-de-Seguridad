@@ -5,7 +5,7 @@ Este índice parte del [plan](../../../plan/hito-6/README.md) y de la [rúbrica]
 | Evidencia | Responsable | Condición para acreditarla | Estado inicial |
 |---|---|---|---|
 | [Demo final](../../../plan/hito-6/GUION-SUSTENTACION.md) | David | Ensayo completo con alta, reemisión, rol, bloqueo, eventos consultables y 403 sin permiso. Captura o grabación sanitizada. | Pendiente |
-| Auditoría administrativa | David y Christian | Consulta y permisos en el despliegue candidato con eventos persistidos. | Asignación de rol, bloqueo y desbloqueo comprobados en Render. `403` reportado por David. |
+| Auditoría administrativa | David y Christian | Consulta y permisos en el despliegue candidato con eventos persistidos. | Backend #112 (`b2ea489`) desplegado; panel, consulta filtrada y `403` verificados el 6-dic. |
 | [Integraciones reales](INTEGRACION.md) | David y Jose Luis | Pedido cotejado G1/G5 con evidencia A/B de H5. Retail se incorpora si se habilita su ventana. | A/B cerrado con evidencia H5. |
 | [Seguridad](SEGURIDAD.md) | Juan José y Jose Luis | SHA del candidato, ejecuciones de CI, informe dinámico de QA y resultados de controles en ejecución. | Informe de controles estáticos listo para DAV-05. Alerta CSRF en seguimiento y CodeQL del push backend interrumpido por HTTP 429. ZAP pendiente de QA (DAV-01). |
 | UX | Valery y Eva | Dos mejoras visibles con capturas antes/después y resultados de teclado, estados vacíos y errores. | Pendiente |
@@ -17,6 +17,8 @@ Este índice parte del [plan](../../../plan/hito-6/README.md) y de la [rúbrica]
 ## Ensayo de Auditoría en Render
 
 El 6 de diciembre de 2026 se verificó el acceso al panel desde la cuenta, el filtro por acción y los eventos de bloqueo (18:27) y desbloqueo (18:30), hora de Lima. El operador reportó el `403` de la API con la sesión sin el permiso. A las 22:27 de Lima, David comprobó en el panel el evento `ROL_ASIGNADO` para la cuenta de prueba del ensayo de reemisión. El filtro por cuenta y acción mostró un resultado **Correcto**, con actor, cuenta afectada y rol `VENDEDOR` en el detalle.
+
+El backend del ensayo es el merge de [backend #112](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/112) (`b2ea489`), que implementa `GET /api/v1/auditoria` con filtros, paginación, orden descendente y `auditoria.ver`. El PR reporta 69 pruebas locales y registra las consultas y denegaciones; el ensayo observó la consulta filtrada y el `403`.
 
 David reportó estos SHA activos en Render para el ensayo: [frontend `91522f3`](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/commit/91522f34504974e8e7910de17c0faaccb8b4bab1) y [backend `b2ea489`](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/commit/b2ea489c8c2836265c75b3f8ce8ed497c485a521). El registro del candidato final debe cotejar sus propios checks y versiones.
 
