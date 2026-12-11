@@ -10,7 +10,7 @@ Este índice parte del [plan](../../../plan/hito-6/README.md) y de la [rúbrica]
 | [Seguridad](SEGURIDAD.md) | Juan José y Jose Luis | SHA del candidato, ejecuciones de CI, informe dinámico de QA y resultados de controles en ejecución. | Informe de controles estáticos listo para DAV-05. Alerta CSRF en seguimiento y CodeQL del push backend interrumpido por HTTP 429. ZAP pendiente de QA (DAV-01). |
 | UX | Valery y Eva | Dos mejoras visibles con capturas antes/después y resultados de teclado, estados vacíos y errores. | Pendiente |
 | Observabilidad y alertas ([H6-SER-02](../../../tareas/hito-6/sergio-osorio/TAREAS.md#h6-ser-02--verificar-correlación-y-alerta)) | Sergio | Ejecución controlada en QA con gráfico de Azure Monitor, regla disparada, aviso recibido, mismo `X-Request-Id` en respuesta y log, y recuperación del flujo. | Pendiente |
-| Arquitectura | Sergio y Jose Luis | Diagramas revisados con el recorrido, el entorno y la versión final. | Pendiente |
+| Arquitectura | Sergio y Jose Luis | Diagramas revisados con el recorrido, el entorno y la versión final. | En curso: diagramas de [despliegue](../../arquitectura/despliegue.html) e [integración](../../arquitectura/integracion-h6.html) del candidato (#131). La versión final va en IcePanel |
 | [Resumen funcional](RESUMEN-FUNCIONAL.md) | Valery | Estado por épica y enlace a la evidencia de la versión candidata. | Pendiente de actualización |
 | Contribuciones GitHub | Todo el equipo | Tarea, PR revisado, ejecución y evidencia por integrante. | Pendiente |
 
