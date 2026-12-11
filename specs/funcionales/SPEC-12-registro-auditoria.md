@@ -17,6 +17,11 @@
 > distingue definición local de publicación/implementación. La aprobación del
 > 2-oct corresponde a la base histórica.
 
+> **Ampliación del catálogo, 6-dic-2026 (PO):** se registra `MODULO_CONSULTO_DIRECCIONES`,
+> que el backend ya emite cuando un módulo lee las direcciones de una cuenta
+> (`GET /usuarios/{id}/direcciones`, ESC-18.4 y RF-18.6). No es crítica: igual que
+> `MODULO_CONSULTO_USUARIO`, no entrega el documento en claro.
+
 ---
 
 ## Contexto — ¿por qué?
@@ -117,8 +122,10 @@ operación si no se pudieron auditar (RF-12.6).
 | `CLIENTE_SERVICIO_DESACTIVADO` / `CLIENTE_SERVICIO_REACTIVADO` | SPEC-19 | Sí |
 | `SECRETO_SERVICIO_ROTADO` | SPEC-19 | Sí |
 | `SCOPE_CONCEDIDO` / `SCOPE_REVOCADO` | SPEC-19 | Sí |
+| `SCOPE_CATALOGO_CREADO` | SPEC-19 | Sí |
 | `MODULO_CONSULTO_USUARIO` | SPEC-18 | No |
 | `MODULO_OBTUVO_DOCUMENTO` | SPEC-18 | Sí |
+| `MODULO_CONSULTO_DIRECCIONES` | SPEC-18 (ESC-18.4) | No |
 | `ACCESO_DENEGADO` | SPEC-17 y cualquier endpoint protegido | No |
 | `AUDITORIA_CONSULTADA` / `AUDITORIA_EXPORTADA` | SPEC-13 | No |
 | `AUDITORIA_PURGADA` | SPEC-12 | No |
