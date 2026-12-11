@@ -34,7 +34,7 @@ escenarios.
 
 | HU | Historia | Requisitos | Escenarios |
 |---|---|---|---|
-| HU-03.1 | Como **administrador del sistema**, quiero dar de alta vendedores y personal de gestión, para que operen sin autorregistrarse | RF-03.1 · 03.3 · 03.4 | ESC-03.1 · 03.3 · 03.4 |
+| HU-03.1 | Como **administrador del sistema**, quiero dar de alta vendedores y personal de gestión, para que operen sin autorregistrarse | RF-03.1 · 03.3 · 03.4 · 03.5 | ESC-03.1 · 03.3 · 03.4 · 03.14 · 03.15 |
 | HU-03.2 | Como **administrador del sistema**, quiero listar y filtrar las cuentas, para saber quién opera y en qué estado está | RF-03.2 | ESC-03.2 |
 
 ## SPEC-04 — Baja y reactivación de cuentas

@@ -14,7 +14,7 @@ las decisiones tomadas y las desviaciones respecto de lo planificado.
 
 ---
 
-## Los seis diagramas
+## Los diagramas
 
 Son HTML autocontenidos: se abren con doble clic, sin servidor y sin internet.
 Traen tema claro y oscuro, zoom, búsqueda, recorridos guiados y exportación a
@@ -28,6 +28,8 @@ PNG, SVG y WebM para la PPT.
 | **Componentes** | Qué hay dentro del servicio por capas técnicas y quién es responsable de cada una | [`componentes.html`](componentes.html) |
 | **Secuencia — login con MFA** | Cómo se autentica un usuario y cuándo se emiten los tokens | [`secuencia-login.html`](secuencia-login.html) |
 | **Secuencia — rotación del refresco** | Cómo se renueva la sesión y qué pasa si roban un token | [`secuencia-refresco.html`](secuencia-refresco.html) |
+| **Despliegue (H6)** | Dónde corre cada pieza del candidato: Render, Supabase, Azure API Management y Monitor, SMTP y RabbitMQ | [`despliegue.html`](despliegue.html) |
+| **Integración (H6)** | Cómo entran los módulos al candidato: prueba A/B con G1 y G5, tokens de servicio por la pasarela, Retail condicional y eventos | [`integracion-h6.html`](integracion-h6.html) |
 
 Cada `.html` tiene su `.json` al lado: esa es la fuente. Para modificar un
 diagrama se edita el JSON y se vuelve a generar, nunca se toca el HTML.
@@ -92,6 +94,8 @@ node bin/archify.mjs deliver sequence     docs/arquitectura/secuencia-login.json
 node bin/archify.mjs deliver sequence     docs/arquitectura/secuencia-refresco.json docs/arquitectura/secuencia-refresco.html --quality showcase
 node bin/archify.mjs deliver architecture docs/arquitectura/estructura-modulo.json   docs/arquitectura/estructura-modulo.html   --quality showcase
 node bin/archify.mjs deliver sequence     docs/arquitectura/comunicacion-modulos.json docs/arquitectura/comunicacion-modulos.html --quality showcase
+node bin/archify.mjs deliver architecture docs/arquitectura/despliegue.json     docs/arquitectura/despliegue.html     --quality showcase
+node bin/archify.mjs deliver architecture docs/arquitectura/integracion-h6.json docs/arquitectura/integracion-h6.html --quality showcase
 ```
 
 ---
