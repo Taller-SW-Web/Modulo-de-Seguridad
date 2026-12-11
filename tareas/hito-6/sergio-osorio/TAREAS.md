@@ -29,7 +29,7 @@ Segundo responsable y dueño del contrato.
 - **Aceptación.** Un fallo controlado se refleja en el gráfico y dispara la regla. El destinatario recibe un aviso con el flujo afectado y qué revisar. Se muestra el mismo `X-Request-Id` en respuesta y logs y se comprueba que el flujo vuelve a funcionar.
 - **Evidencia.** Entorno, SHA del candidato y hora de Lima. Capturas sanitizadas del gráfico, la regla, el aviso, la petición correlacionada y el resultado de recuperación.
 - **Avance.**
-  - Alerta `g7-apim-rechazos` disparada y resuelta sola dos veces (6-dic y 9-dic), con gráfico, resumen e historial en [`OBSERVABILIDAD.md`](../../../docs/evidencia/h6/OBSERVABILIDAD.md) ([#141](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/141)).
+  - Alerta `g7-apim-rechazos` disparada y resuelta sola dos veces (6-dic y 9-dic), con gráfico, resumen e historial en `OBSERVABILIDAD.md` ([#141](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/141)).
   - Correlación: el [backend #94](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/94) se fusionó y desplegó el 9-dic; la respuesta devuelve el `X-Request-Id` enviado.
   - Falta: captura del correo con el destinatario oculto y la línea del log de Render con el mismo número.
 
