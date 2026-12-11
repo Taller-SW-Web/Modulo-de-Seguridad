@@ -32,6 +32,18 @@
 |---|---|---|
 | Alerta de la pasarela con disparo controlado y recuperación (H6-SER-02) | `OBSERVABILIDAD.md` en el [docs PR #141](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/141) | En revisión |
 
+## Seguridad
+
+| Control | Resultado | Fuente |
+|---|---|---|
+| CodeQL | Backend: 1 alerta (`java/spring-disabled-csrf-protection`), abierta para revisión del equipo backend. Frontend: 0 alertas | [Informe H6-JJC-01](SEGURIDAD.md) (backend PR #109, frontend PR #34) |
+| Gitleaks | 0 detecciones en backend y frontend | [Informe H6-JJC-01](SEGURIDAD.md) |
+| Dependency Review | 0 dependencias vulnerables en los cambios de ambos PR | [Informe H6-JJC-01](SEGURIDAD.md) |
+| Trivy (imagen del backend) | 0 HIGH y 0 CRITICAL activos con las excepciones vigentes (`CVE-2026-47884` y `CVE-2026-47890`, a revisar antes del 27-feb-2027) | [Informe H6-JJC-01](SEGURIDAD.md) |
+| Análisis dinámico en QA (H6-JJC-02) | Bloqueado por disponibilidad de QA | [Tablero de Juan José](../../../tareas/hito-6/juan-cano/TAREAS.md) |
+
+El informe se cotejará con los SHA del candidato final (H6-DAV-05).
+
 ## Rendimiento (H5, respaldo)
 
 Herramienta: script propio en Python ([`carga_h5.py`](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/blob/develop/docs/evidencia/carga/carga_h5.py)) contra `g7-auth-service.onrender.com`. Fuente: [informe FEAT-17](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/blob/develop/docs/evidencia/h5/FEAT-17.md).
@@ -52,6 +64,7 @@ Comentario de la sustentación H5: para la entrega final se pidió una herramien
 ## Por completar antes de T−1
 
 - SHA y entorno del candidato en cada fila H6.
-- SHA del candidato final y resultado de seguridad (CI y análisis dinámico, H6-JJC).
+- SHA del candidato final y cotejo del informe de seguridad con esas versiones.
+- Análisis dinámico en QA (H6-JJC-02).
 - Enlace definitivo de observabilidad cuando se fusione el docs #141.
 - Enlaces probados para abrir en la defensa.
