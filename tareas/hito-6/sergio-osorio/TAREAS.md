@@ -29,9 +29,11 @@ Segundo responsable y dueño del contrato.
 - **Aceptación.** Un fallo controlado se refleja en el gráfico y dispara la regla. El destinatario recibe un aviso con el flujo afectado y qué revisar. Se muestra el mismo `X-Request-Id` en respuesta y logs y se comprueba que el flujo vuelve a funcionar.
 - **Evidencia.** Entorno, SHA del candidato y hora de Lima. Capturas sanitizadas del gráfico, la regla, el aviso, la petición correlacionada y el resultado de recuperación.
 - **Avance.**
-  - Alerta `g7-apim-rechazos` disparada y resuelta sola dos veces (6-dic y 9-dic), con gráfico, resumen e historial en `OBSERVABILIDAD.md` ([#141](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/141)).
+  - Alerta `g7-apim-rechazos` disparada y resuelta sola dos veces, ambas documentadas en `OBSERVABILIDAD.md` ([#141](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/141)):
+    - 6-dic, 18:27 a 18:34 (Lima): gráfico, resumen e historial capturados.
+    - 9-dic, 12:55 a 13:02 (Lima), ya con el texto ampliado del aviso: historial de Alerts Management y métrica.
   - Correlación: el [backend #94](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/94) se fusionó y desplegó el 9-dic; la respuesta devuelve el `X-Request-Id` enviado.
-  - Falta: captura del correo con el destinatario oculto y la línea del log de Render con el mismo número.
+  - Falta: captura del correo del 9-dic con el destinatario oculto, para confirmar que trae el texto ampliado, y la línea del log de Render con el mismo `X-Request-Id`.
 
 ## H6-SER-03 · Actualizar la arquitectura final
 
@@ -44,7 +46,7 @@ Segundo responsable y dueño del contrato.
 - **Evidencia.** Diagramas versionados y revisados.
 - **Avance.**
   - Diagramas de despliegue e integración del candidato en el repositorio ([#131](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/131), fusionado el 7-dic).
-  - Pedido del profesor (9-dic): la versión final va en IcePanel. Falta el rol de editor en el landscape para trabajarla en un borrador con la revisión de Jose Luis.
+  - Pedido del profesor (9-dic): la versión final va en IcePanel. Como la cuenta de Sergio solo tenía lectura en el landscape del equipo, el 10-dic armó uno propio en el plan gratis: C1 de contexto, C2 de contenedores, C3 de componentes de auth-service y dos flujos (petición por la pasarela y alerta de 401). [Enlace de solo lectura](https://s.icepanel.io/Ovr60mcrF1EvGl/ZhE3). Falta acordar con David si este es el oficial.
   - La pasarela con CORS y 300/min quedó desplegada el 9-dic ([backend #109](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/109)).
 
 ## H6-SER-04 · Revisar cambios y respaldar la entrega
