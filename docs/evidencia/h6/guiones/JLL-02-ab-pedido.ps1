@@ -98,12 +98,12 @@ if (-not $accesoA -or -not $accesoB) {
 # --- Ventas (G5): contrato §1.4b /pedidos/me filtra por sub; §1.3 detalle responde 403 al no titular.
 try {
     $r = Llamar 'GET' "$Ventas/pedidos/me" $null $accesoA
-    $dentroA = (EnCuerpo $r) -match [regex]::Escape($Pedido)
+    $dentroA = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
     $totalA = if ($r.Cuerpo -and $null -ne $r.Cuerpo.total) { $r.Cuerpo.total } else { '?' }
     Registrar 'Ventas' 'listado de A' '200 con el pedido' "$($r.Estado) total=$totalA $(if ($dentroA) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and $dentroA)
 
     $r = Llamar 'GET' "$Ventas/pedidos/me" $null $accesoB
-    $dentroB = (EnCuerpo $r) -match [regex]::Escape($Pedido)
+    $dentroB = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
     $totalB = if ($r.Cuerpo -and $null -ne $r.Cuerpo.total) { $r.Cuerpo.total } else { '?' }
     Registrar 'Ventas' 'listado de B' '200 sin el pedido' "$($r.Estado) total=$totalB $(if ($dentroB) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and -not $dentroB)
 
@@ -119,11 +119,11 @@ try {
 # --- Marketplace (G1): BFF con AuthGuard sobre la identidad G7; oculta la existencia del pedido a B.
 try {
     $r = Llamar 'GET' "$Bff/orders/me" $null $accesoA
-    $dentroA = (EnCuerpo $r) -match [regex]::Escape($Pedido)
+    $dentroA = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
     Registrar 'Marketplace' 'listado de A' '200 con el pedido' "$($r.Estado) $(if ($r.Fuente) { "fuente=$($r.Fuente)" } else { '-' }) $(if ($dentroA) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and $dentroA)
 
     $r = Llamar 'GET' "$Bff/orders/me" $null $accesoB
-    $dentroB = (EnCuerpo $r) -match [regex]::Escape($Pedido)
+    $dentroB = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
     Registrar 'Marketplace' 'listado de B' '200 sin el pedido' "$($r.Estado) $(if ($r.Fuente) { "fuente=$($r.Fuente)" } else { '-' }) $(if ($dentroB) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and -not $dentroB)
 
     $r = Llamar 'GET' "$Bff/orders/$Pedido" $null $accesoA
