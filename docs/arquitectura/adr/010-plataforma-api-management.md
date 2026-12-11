@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| **Estado** | Aceptada; pendiente de comprobar al crear la instancia (ver «Por comprobar») |
+| **Estado** | Aceptada. Comprobada en H5 (10-nov) y ampliada en H6 (9-dic, ver «Actualización H6») |
 | **Fecha** | 10-nov-2026 (H5, FEAT-19-T1) |
 | **Decide** | Sergio Alejandro Osorio Montenegro (PO) |
 
@@ -55,8 +55,9 @@ Students de un integrante.
   descubrimiento, `/usuarios/{id}`, `/usuarios/lote`, direcciones, `/roles`,
   `/permisos`, login, refresh y logout). Las rutas de administración quedan
   fuera: solo las usa la SPA de G7.
-- **Límite de la demostración:** 30 peticiones por minuto por suscripción. Una
-  petición por encima responde `429` con `Retry-After`.
+- **Límite:** en H5, 30 peticiones por minuto por suscripción; desde H6, 300
+  (ver «Actualización H6»). Una petición por encima responde `429` con
+  `Retry-After`.
 - La configuración vive en el repo backend, carpeta `infra/api-management/`,
   como plantilla Bicep, política XML y guiones de prueba. Nada con claves.
 
@@ -75,11 +76,33 @@ No se pudo comprobar desde el repositorio; se resuelve en FEAT-19-T2:
 tarjeta de un integrante y alerta de presupuesto en 1 USD. La política y los
 guiones de prueba se reutilizan; cambia solo la plantilla.
 
+## Actualización H6 (9-dic-2026)
+
+[Backend #109](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/109), revisado por
+Juan José y desplegado en `g7-seguridad-apim` el 9-dic a las 22:35 (Lima):
+
+- **Una clave por módulo.** Cada módulo tiene su propia suscripción, así que la
+  clave identifica al consumidor y el límite se cuenta por módulo. Las claves
+  se entregan por canal privado.
+- **Límite de 300 por minuto por módulo**, en lugar de 30. El contador del plan
+  Consumption es aproximado: en la prueba cortó entre 264 y 279.
+- **CORS para la SPA de G7**, con los mismos orígenes que `G7_CORS_ORIGENES`
+  del backend. La petición previa del navegador se responde sin clave.
+- **Servidor del contrato:** la pasarela figura en `servers` de `openapi.yaml`.
+- **Monitoreo:** la regla `g7-apim-rechazos` de Azure Monitor avisa por correo
+  si hay más de 20 respuestas `401` en 5 minutos (H6-SER-02). `X-Request-Id`
+  pasa sin cambios hasta el backend, que lo devuelve y lo registra (backend #94).
+
+**Lo que quedaba por comprobar** se resolvió en FEAT-19-T2 (10-nov): la cuenta
+calificó para Azure for Students, la importación usa la versión 3.0 reducida
+que genera el guion y las métricas de Azure Monitor bastan como panel de uso.
+No hizo falta el plan B.
+
 ## Consecuencias
 
 - Aparece una dependencia más para quien use la pasarela: si Azure falla, la
   URL directa sigue disponible.
-- El límite por suscripción no distingue rutas. Para H5 es suficiente.
+- El límite por suscripción no distingue rutas. Para H5 y H6 es suficiente.
 - La pasarela añade latencia. Las pruebas de rendimiento de FEAT-17 se hacen
   contra la URL directa, y se anota una medición por la pasarela como dato.
 - La clave de suscripción es un secreto nuevo: se entrega por canal privado y
