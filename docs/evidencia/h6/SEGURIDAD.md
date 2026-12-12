@@ -52,6 +52,30 @@ El [segundo intento del workflow](https://github.com/Taller-SW-Web/Modulo-de-Seg
 
 Juan José pidió ajustes en las comprobaciones de CORS y cuota del [PR #109](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/109). Tras los ajustes, revisó los checks y la [ejecución en Azure documentada por Sergio](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/109#issuecomment-7574167537), con 279 respuestas 200 y 41 respuestas 429. Juan José aprobó el PR y el equipo lo fusionó en `develop`.
 
+## Revisión de cierre del 11-dic-2026
+
+El [PR documental #148](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/148) integró el informe de JJC-01 en `main` el 10 de diciembre. Desde ese informe, ambos repositorios incorporaron cambios en `develop`.
+
+| Versión posterior al informe | Resultado comprobado en GitHub Actions |
+|---|---|
+| Backend · PR #116 · `520119e` | CodeQL Java y el envío de dependencias Gradle finalizaron correctamente. El CI aprobó la compilación, las pruebas y el E2E aislado. Falló el job de despliegue a Render y se omitieron el smoke y el E2E contra el despliegue. [Seguridad](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/actions/runs/48704978263) · [CI y despliegue](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/actions/runs/48704978297) |
+| Frontend · PR #36 · `e7947a8` | CodeQL TypeScript y el CI finalizaron correctamente. [Seguridad](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/actions/runs/48475230165) · [CI](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/actions/runs/48475231316) |
+
+Estas ejecuciones corresponden a eventos de `push`. Los controles exclusivos de PR se omitieron. Los conteos de hallazgos de la sección anterior corresponden a las versiones del informe original.
+
+**Cotejo con Render.** David confirmó como Live la SPA `e7947a8` y el backend `520119e`. Coinciden con las versiones de la tabla anterior. El SHA desplegado se atribuye a su confirmación del panel. El fallo del job de despliegue y el resultado del control de salud en vivo quedan registrados como observaciones independientes.
+
 ## ZAP pasivo
 
-No se ejecutó ZAP. DAV-01 continúa en curso y el registro H6 no identifica una URL propia de QA ni la autorización para escanearla. Las URLs Render documentadas en evidencia previa no se trataron como QA. Siguiente paso: obtener de DAV-01 el origen QA, confirmar el alcance permitido y el SHA desplegado; luego ejecutar ZAP Baseline pasivo y guardar el informe sanitizado. Si se confirma y corrige un hallazgo, adjuntar una segunda ejecución.
+**JJC-02 verificada el 11-dic-2026, de 22:14:06 a 22:14:23 (Lima).** David autorizó el despliegue compartido de Render. Se abrieron rutas elegidas individualmente en Edge mediante Playwright, con ZAP 2.17.1 como proxy local en modo seguro. Se permitió solo GET a las rutas seleccionadas y a los recursos estáticos de la SPA. El recorrido fue público, sin sesión, rastreadores, formularios enviados ni escaneo activo. APIM y servicios de otros módulos quedaron fuera del alcance. [Informe sanitizado de ZAP](ZAP-JJC-02.json)
+
+| Servicio y SHA Live | Consulta | Resultado observado |
+|---|---|---|
+| SPA · `e7947a8` | `GET /login` | HTTP 200 · Iniciar sesión |
+| SPA · `e7947a8` | `GET /recuperar-contrasena` | HTTP 200 · Recuperar contraseña |
+| SPA · `e7947a8` | `GET /terminos` | HTTP 200 · Términos de uso |
+| Backend · `520119e` | `GET /actuator/health` | HTTP 200 · estado `UP` |
+
+**Resultado.** La cola del análisis pasivo terminó en cero. ZAP registró **2 tipos de alerta media**, cada uno en las tres respuestas HTML de la SPA. Se comprobó en las cabeceras guardadas la ausencia de `Content-Security-Policy` (regla 10038) y de protección contra la inclusión en marcos (regla 10020). Corresponde revisar las cabeceras que entrega el sitio estático, incluida la directiva `frame-ancestors`. Si el equipo aplica una corrección, repetir las tres consultas y adjuntar la segunda ejecución.
+
+También hubo 10 observaciones informativas sobre caché y detección de aplicación web moderna (reglas 10015, 10050 y 10109). No hubo alertas altas en el tráfico observado ni alertas en la respuesta de salud. La cobertura del backend se limita a esa respuesta. El detalle por regla, URL y número de apariciones está en el informe enlazado.
