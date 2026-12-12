@@ -90,16 +90,15 @@ servers:
     description: |
       Despliegue en Render (candidato H6). Acceso directo con el token que
       corresponda a cada operación; es la URL que usa la SPA de G7.
-  - url: https://g7-seguridad-apim.azure-api.net/seguridad/v1
-    description: |
-      Pasarela de Azure API Management (FEAT-19, ADR-010) delante del mismo
-      despliegue. Exige la cabecera `Ocp-Apim-Subscription-Key` con la clave
-      del módulo, que se entrega por canal privado; sin ella responde `401`.
-      Limita a 300 peticiones por minuto por módulo (`429` con `Retry-After`).
-      Solo publica las rutas de integración y de sesión; las de administración
-      quedan fuera. La clave no reemplaza al token: `Authorization` pasa sin
-      cambios y G7 sigue validando token, scope y permiso. `X-Request-Id`
-      también pasa sin cambios.
+
+      **Pasarela de Azure API Management (FEAT-19, ADR-010).** No es un
+      servidor general de este contrato: solo publica las rutas de integración
+      y de sesión (las de administración quedan fuera), en
+      `https://g7-seguridad-apim.azure-api.net/seguridad/v1`. Sus operaciones
+      están en el OpenAPI reducido
+      [`openapi-apim.json`](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/blob/develop/infra/api-management/openapi-apim.json).
+      Exige `Ocp-Apim-Subscription-Key` con la clave del módulo, que no
+      reemplaza al token: `Authorization` y `X-Request-Id` pasan sin cambios.
 
 tags:
   - name: Integración

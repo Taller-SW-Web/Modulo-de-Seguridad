@@ -88,7 +88,10 @@ Juan José y desplegado en `g7-seguridad-apim` el 9-dic a las 22:35 (Lima):
   Consumption es aproximado: en la prueba cortó entre 264 y 279.
 - **CORS para la SPA de G7**, con los mismos orígenes que `G7_CORS_ORIGENES`
   del backend. La petición previa del navegador se responde sin clave.
-- **Servidor del contrato:** la pasarela figura en `servers` de `openapi.yaml`.
+- **Contrato:** `openapi.yaml` mantiene Render como servidor general. La
+  pasarela no figura en `servers` porque solo publica parte de las rutas; el
+  contrato enlaza su OpenAPI reducido,
+  [`openapi-apim.json`](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/blob/develop/infra/api-management/openapi-apim.json).
 - **Monitoreo:** la regla `g7-apim-rechazos` de Azure Monitor avisa por correo
   si hay más de 20 respuestas `401` en 5 minutos (H6-SER-02). `X-Request-Id`
   pasa sin cambios hasta el backend, que lo devuelve y lo registra (backend #94).
