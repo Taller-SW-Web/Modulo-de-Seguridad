@@ -6,7 +6,7 @@ UX, evidencia visual y resumen funcional.
 
 ## H6-VAL-01 · Verificar UX de Auditoría y activación
 
-**Estado** · En PR: «antes» y «después» de Auditoría y activación en [VAL-01-UX](../../../docs/evidencia/h6/VAL-01-UX.md); dos mejoras acreditadas con capturas. **Prioridad** · P1. **Corte** · T−2.
+**Estado** · Verificada (docs #146): «antes» y «después» de Auditoría y activación en [VAL-01-UX](../../../docs/evidencia/h6/VAL-01-UX.md); dos mejoras acreditadas con capturas. **Prioridad** · P1. **Corte** · T−2.
 
 - **Resultado.** Dos mejoras visibles con evidencias antes y después.
 - **Dependencia.** DAV-02 y EVA-02.
