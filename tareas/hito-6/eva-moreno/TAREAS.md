@@ -20,11 +20,11 @@ Alta y activación de cuentas; apoyo al POS si se habilita.
 
 ## H6-EVA-02 · Mejorar la UX de activación y apoyar el alta POS
 
-**Estado** · Desplegada ([frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36), fusionado el 9-dic y servido en Render). **Prioridad** · P1 · apoyo POS condicionado. **Corte** · T−3.
+**Estado** · Verificada ([frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36), fusionado el 9-dic y comprobado en Render). El apoyo al POS depende de H6-DAV-03. **Prioridad** · P1 · apoyo POS condicionado. **Corte** · T−3.
 
 - **Resultado.** La SPA indica cómo recuperar un enlace vencido y Retail recibe apoyo de alta si confirma la prueba.
 - **Dependencia.** EVA-01, VAL-01 y corte de DAV-03 para POS.
 - **Primer paso.** Abrir la pantalla de activación en QA y documentar mensaje actual. Alinear el nuevo texto con el camino autorizado.
 - **Aceptación.** Antes y después comprobados. Si Retail entra, el alta asistida devuelve el UUID sin cambiar el contrato ni exponer información fuera de lo previsto.
 - **Evidencia.** PR de interfaz y capturas sanitizadas; evidencia POS cuando corresponda.
-- **Avance (8-dic).** Mensajes, salidas y accesibilidad de la activación, y ayuda de reenvío en el alta. Antes y después en [EVA-ACTIVACION](../../../docs/evidencia/h6/EVA-ACTIVACION.md). El 10-dic, en Render, se comprobaron el enlace incompleto, el envío con errores y el enlace reemplazado. Falta la captura del enlace vencido (11-dic, 18:00). El apoyo al POS depende de H6-DAV-03.
+- **Avance (8-dic).** Mensajes, salidas y accesibilidad de la activación, y ayuda de reenvío en el alta. Antes y después en [EVA-ACTIVACION](../../../docs/evidencia/h6/EVA-ACTIVACION.md). El 10-dic, en Render, se comprobaron el enlace incompleto, el envío con errores y el enlace reemplazado. El 11-dic, a las 22:28, el enlace vencido mostró el mensaje nuevo. El apoyo al POS depende de H6-DAV-03.
