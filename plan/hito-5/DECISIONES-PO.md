@@ -101,6 +101,22 @@ que no entran.
   del backend, que solo registra los eventos recibidos. Se presenta como lo que
   es: un consumidor de demostración de G7, no una integración con otro módulo.
 
+### Enlace de activación vencido (FEAT-13, 28-nov)
+
+- **Comportamiento final:** aplica a **cuentas de personal**. Quien tenga `usuario.crear` reemite el
+  enlace con `POST /api/v2/usuarios` sobre el mismo correo, si la cuenta sigue
+  `PENDIENTE_VERIFICACION` **sin términos aceptados**: se envía un enlace nuevo y el anterior queda
+  invalidado. Las demás altas con un correo existente siguen respondiendo `409 CORREO_NO_DISPONIBLE`.
+  Así quedó descrito en el contrato v1 y v2 ([#130](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/130)).
+- **Fuera de esta decisión:** el alta asistida de Retail (`registrarClienteAsistido`). La reemisión
+  para un cliente registrado en tienda no se define aquí.
+- **En H5 no se implementa:** se decide la víspera de la presentación y no se despliega código nuevo
+  sin probarlo. Se hace en un PR aparte del backend después del H5 (en el H6 es una entrega P1).
+- **Mientras tanto se declara como límite** en la evidencia de FEAT-13. La demostración usa una
+  cuenta de prueba dada de alta poco antes, con el enlace vigente. Si el enlace vence, se da de alta
+  otra cuenta de prueba con un correo distinto. No se borran registros a mano en la base de datos.
+- **Hecho en H6:** implementado en el backend #110 (H6-EVA-01) y verificado en Render el 6-dic-2026.
+
 ### Persistencia de la sesión al recargar
 
 Sin cambios en H5. Los tokens siguen en memoria y recargar la página exige

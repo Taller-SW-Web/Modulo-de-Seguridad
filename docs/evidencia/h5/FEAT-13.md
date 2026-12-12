@@ -3,7 +3,7 @@
 Responsable: Eva Lucía Moreno Zevallos. Corte: 23-nov-2026, America/Lima.
 Estado: **FEAT-13-T1 a T3 cumplidas: un administrador crea un gestor, el gestor activa su cuenta con
 el enlace del correo, inicia sesión con su rol y recibe un segundo rol desde el detalle.** El caso
-del enlace vencido queda pendiente de una decisión del PO (ver al final).
+del enlace vencido quedó decidido por el PO el 28-nov y se declara como límite en H5 (ver al final).
 
 Responde a la observación del profesor recogida en el [plan H5](../../../plan/hito-5/README.md): «no
 se ve un superadministrador que dé roles de gestor».
@@ -66,7 +66,7 @@ recorrido del 23-nov emitió y consumió el token de activación sin errores.
   del listado; `ActivacionCuentaPage.test.tsx` cubre los 410, el 422, los términos y la sesión previa;
   `TerminosPage.test.tsx` cubre la página de términos.
 
-## Enlace vencido — pendiente de decisión del PO
+## Enlace vencido — decidido por el PO (28-nov)
 
 El contrato de `activarCuenta` dice: «Si [el enlace] venció, un administrador o el vendedor puede
 reenviarlo con un alta nueva sobre la misma cuenta, o el titular puede usar la recuperación de
@@ -85,6 +85,19 @@ Sergio dijo en #93 que responderá aparte y lo registrará en `DECISIONES-PO.md`
    e invalide el anterior. Sería un PR aparte del backend; las demás altas con ese correo seguirían
    en `409`.
 2. Mantener el `409` y quitar del contrato la frase del reenvío, declarando el límite.
+
+**Decisión del PO (28-nov, [`DECISIONES-PO.md`](../../../plan/hito-5/DECISIONES-PO.md)):** opción 1
+como comportamiento final, para cuentas de personal: quien tenga `usuario.crear` reemite el enlace
+con `POST /api/v2/usuarios` sobre el mismo correo, como describe el contrato desde
+[#130](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/130). El alta asistida de Retail
+queda fuera. Se implementa después del H5 (en el H6
+es una entrega P1). En H5 se declara como límite: la demostración usa una cuenta de prueba dada de
+alta poco antes, con el enlace vigente. Si el enlace vence, se da de alta otra cuenta de prueba con
+un correo distinto; no se borran registros a mano en la base de datos.
+
+**Actualización H6:** la opción 1 se implementó en el [backend #110](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/110)
+(H6-EVA-01) y se verificó en Render el 6-dic-2026; la evidencia está en
+[`docs/evidencia/h6/README.md`](../h6/README.md#reemisión-del-enlace-de-personal).
 
 ## Límites
 
