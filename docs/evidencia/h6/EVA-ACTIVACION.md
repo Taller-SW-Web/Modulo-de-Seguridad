@@ -1,8 +1,8 @@
 # H6-EVA-01 y H6-EVA-02 · Enlace de activación recuperable
 
 **Responsable:** Eva Lucía Moreno Zevallos. **Revisa:** Valery.
-**Estado:** reemisión y pantalla nueva comprobadas en Render. Solo falta la captura del enlace
-vencido, que se puede tomar desde el 11-dic a las 18:00.
+**Estado:** verificadas en Render la reemisión (H6-EVA-01) y la pantalla nueva, incluido el enlace
+vencido (H6-EVA-02). El apoyo al POS de Retail depende de H6-DAV-03.
 [Tablero](../../../tareas/hito-6/eva-moreno/TAREAS.md) · [Registro H6](README.md)
 
 ## Reemisión del enlace (H6-EVA-01)
@@ -60,10 +60,31 @@ Luis.
 
 Las capturas del «antes» son las de Valery en [VAL-01-UX](VAL-01-UX.md).
 
-**Pendiente:** la captura del enlace vencido, con el segundo enlace de la cuenta de la sección
-anterior, que vence el 11-dic cerca de las 18:00.
+### Enlace vencido en Render
+
+| Dato | Valor |
+|---|---|
+| Momento y operadora | 11-dic-2026, 22:28 (Lima). Eva |
+| Cuenta | La de la [reemisión](#reemisión-del-enlace-h6-eva-01), sin activar. Se usó el enlace de la **segunda** alta (8-dic, 17:57), que venció a las 72 horas |
+| Operación | Enviar el formulario con una contraseña válida y los términos aceptados |
+| Esperado | `410 ENLACE_EXPIRADO`, sin activar la cuenta, y el mensaje que indica pedir un enlace nuevo |
+| Obtenido | «Este enlace venció: los enlaces de activación duran 72 horas. Pide al administrador de la plataforma que te envíe uno nuevo; te llegará al mismo correo.», con la salida al login |
+
+![](img/EVA-02-04-enlace-vencido.png)
+
+La cuenta sigue pendiente y con su enlace vencido, para la demo del 12-dic. No debe repetirse el
+alta con su correo antes de la demo, porque eso enviaría un enlace nuevo.
 
 ## Límites
 
-- El apoyo al POS de Retail depende de que David lo active (H6-DAV-03).
+- El apoyo al POS de Retail queda pendiente de la validación desde el POS (H6-DAV-03, issue #37).
+- **Clientes registrados en tienda:** `/activar-cuenta` también la usa un cliente que da de alta un
+  vendedor (RF-03.6: alta asistida desplegada en Render con
+  [backend #116](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/116), pendiente de
+  validación desde el POS). Para él no sirve «Pide al administrador de la plataforma que
+  te envíe uno nuevo», porque la reemisión por `POST /api/v2/usuarios` es solo para cuentas de personal
+  (contrato, docs #130). Ese caso no está cubierto (observación de Sergio en #145).
+- **Pantalla del alta tras una reemisión:** sigue diciendo «Cuenta creada», porque la API responde el
+  mismo `201` en los dos casos. Lo que acredita la reemisión es el mismo identificador. Quien presente
+  la demo debe explicarlo.
 - No se incluyen contraseñas, tokens, enlaces ni correos.
