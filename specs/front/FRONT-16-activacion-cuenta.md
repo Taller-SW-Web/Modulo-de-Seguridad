@@ -6,7 +6,7 @@
 | **Épica principal** | [EP-01](../epicas/EP-01-registro-gestion-usuarios.md) |
 | **Specs de backend que consume** | [SPEC-03](../funcionales/SPEC-03-alta-consulta-cuentas.md) RF-03.3 y RF-03.5; política de [SPEC-07](../funcionales/SPEC-07-politica-cambio-contrasena.md) |
 | **Wireframe** | Sin wireframe; sigue el [sistema de diseño](../../docs/diseno/sistema-diseno.md) y la pantalla de recuperación de FRONT-05 |
-| **Estado** | En revisión (FEAT-13, H5): implementada en frontend #28 y recorrida en el despliegue el 23-nov |
+| **Estado** | En revisión (FEAT-13, H5): implementada en frontend #28 y recorrida en el despliegue el 23-nov. Textos y accesibilidad actualizados en H6-EVA-02 ([frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36)) |
 | **Aprobada por** | Pendiente |
 
 > Es la «pantalla de activación A6» que [FRONT-11](FRONT-11-admin-alta-usuario.md) pedía
@@ -43,14 +43,14 @@ recuperación).
 
 | Estado | Cuándo ocurre | Qué ve el usuario |
 |---|---|---|
-| Sin token | La URL llega sin `token` | «El enlace está incompleto. Ábrelo de nuevo desde el correo que recibiste.» Sin formulario |
-| Inicial | La URL trae `token` | El token se quita de la barra de direcciones y del historial (FRONT-00 §1.5). Contraseña con medidor, repetición y casilla de términos |
+| Sin token | La URL llega sin `token` | «El enlace está incompleto. Ábrelo de nuevo desde el correo «Activa tu cuenta». Si ya no lo tienes, pide al administrador de la plataforma que te envíe otro.» Sin formulario, con enlace al login |
+| Inicial | La URL trae `token` | El token se quita de la barra de direcciones y del historial (FRONT-00 §1.5). Contraseña con medidor, repetición y casilla de términos. Mientras llegan las reglas: «Cargando las reglas de contraseña…»; el aviso de fallo sale solo si no cargan |
 | Cargando | Enviar | Botón deshabilitado con «Activando…» |
 | Contraseña rechazada | `422 POLITICA_INCUMPLIDA` | Las reglas incumplidas se marcan en el medidor y bajo el campo: «La contraseña no cumple las reglas marcadas.» El formulario sigue; el enlace no se gastó (ESC-03.4) |
 | Activada | `204` | «Tu cuenta quedó activa. Ya puedes iniciar sesión.» y botón «Iniciar sesión», que lleva al login con ese aviso |
 | Activada con otra sesión abierta | `204` y el navegador ya tenía una sesión | Además: «En este navegador hay otra sesión abierta. Ciérrala para entrar con la cuenta que acabas de activar.», con el correo de esa sesión enmascarado. El botón pasa a «Cerrar esa sesión e iniciar sesión» |
-| Enlace vencido | `410 ENLACE_EXPIRADO` | «Este enlace venció: los enlaces de activación duran 72 horas. Contacta al administrador de la plataforma para revisar tu activación.» Sin formulario |
-| Enlace ya usado | `410 ENLACE_YA_USADO`, también para un token desconocido | «Este enlace ya se usó. Si ya activaste tu cuenta, inicia sesión.» y enlace al login |
+| Enlace vencido | `410 ENLACE_EXPIRADO` | «Este enlace venció: los enlaces de activación duran 72 horas. Pide al administrador de la plataforma que te envíe uno nuevo; te llegará al mismo correo.» Sin formulario, con enlace al login |
+| Enlace ya usado | `410 ENLACE_YA_USADO`, también para un token desconocido o reemplazado por otro más reciente (ESC-03.15) | «Este enlace ya se usó o fue reemplazado por uno más reciente. Si ya activaste tu cuenta, inicia sesión. Si no, abre el último correo «Activa tu cuenta» que recibiste.» y enlace al login |
 | Error | `400`, `503` o sin respuesta | Mensaje de FRONT-00; el formulario se conserva |
 
 ---
@@ -70,13 +70,13 @@ recuperación).
 | Código del backend | Mensaje en pantalla |
 |---|---|
 | `POLITICA_INCUMPLIDA` | «La contraseña no cumple las reglas marcadas.» y reglas marcadas en el medidor |
-| `ENLACE_EXPIRADO` | «Este enlace venció: los enlaces de activación duran 72 horas. Contacta al administrador de la plataforma para revisar tu activación.» |
-| `ENLACE_YA_USADO` | «Este enlace ya se usó. Si ya activaste tu cuenta, inicia sesión.» |
+| `ENLACE_EXPIRADO` | «Este enlace venció: los enlaces de activación duran 72 horas. Pide al administrador de la plataforma que te envíe uno nuevo; te llegará al mismo correo.» |
+| `ENLACE_YA_USADO` | «Este enlace ya se usó o fue reemplazado por uno más reciente. Si ya activaste tu cuenta, inicia sesión. Si no, abre el último correo «Activa tu cuenta» que recibiste.» |
 | `VALIDACION`, `NO_DISPONIBLE`, sin respuesta | Mensajes de FRONT-00 |
 
-Los mensajes no dicen a quién pertenece la cuenta ni qué rol tiene. El enlace vencido no ofrece
-reenvío: hoy el alta con el mismo correo responde `409` y la decisión está pendiente del PO
-([FEAT-13](../../docs/evidencia/h5/FEAT-13.md), «Enlace vencido»).
+Los mensajes no dicen a quién pertenece la cuenta ni qué rol tiene. El titular no
+puede pedir el reenvío desde aquí: lo hace el administrador repitiendo el alta con el mismo correo
+(FRONT-11, ESC-03.14 de SPEC-03).
 
 ---
 
@@ -100,7 +100,7 @@ reenvío: hoy el alta con el mismo correo responde `409` y la decisión está pe
 ### UI-16.4 Enlace vencido *(caso borde)*
 - **Dado** un enlace de más de 72 horas
 - **Cuando** se envía el formulario
-- **Entonces** la pantalla pide contactar al administrador, sin formulario ni reenvío
+- **Entonces** la pantalla indica pedir un enlace nuevo al administrador, sin formulario
 
 ### UI-16.5 Sin aceptar los términos *(caso borde)*
 - **Dado** el formulario completo sin la casilla marcada
@@ -115,14 +115,20 @@ reenvío: hoy el alta con el mismo correo responde `409` y la decisión está pe
 ### UI-16.7 Enlace incompleto *(caso borde)*
 - **Dado** que la URL no trae `token`
 - **Cuando** se abre la pantalla
-- **Entonces** se muestra «El enlace está incompleto…» sin formulario
+- **Entonces** se muestra «El enlace está incompleto…» sin formulario, con enlace al login
+
+### UI-16.8 Envío con errores *(accesibilidad)*
+- **Dado** el formulario con campos vacíos o una contraseña rechazada
+- **Cuando** pulsa «Activar mi cuenta»
+- **Entonces** el foco va al primer campo con error, que lleva `aria-invalid` y un contorno visible
 
 ---
 
 ## Accesibilidad y diseño adaptable
 
 - Campos con etiqueta, errores asociados a cada campo y avisos con `role="status"`, `alert` o `note`.
-- Botón de mostrar contraseña con nombre accesible en los dos campos.
+- Botón de mostrar contraseña con nombre accesible, en español, en los dos campos.
+- Al enviar con errores, el foco va al primer campo inválido (UI-16.8).
 - El enlace a los términos abre otra pestaña para no perder lo escrito.
 - Tarjeta centrada de ancho pequeño, igual que el login y la recuperación; funciona en móvil.
 
@@ -130,7 +136,7 @@ reenvío: hoy el alta con el mismo correo responde `409` y la decisión está pe
 
 ## Fuera de alcance — ¿qué NO hará?
 
-- Reenviar el enlace o pedir uno nuevo (pendiente de la decisión del PO).
+- Reenviar el enlace: lo hace el administrador desde FRONT-11.
 - Iniciar sesión automáticamente al activar: la persona entra por el login, con segundo factor si
   su rol es de gestión.
 - Activar cuentas de cliente registradas por un vendedor (RF-03.6, fuera de H5).

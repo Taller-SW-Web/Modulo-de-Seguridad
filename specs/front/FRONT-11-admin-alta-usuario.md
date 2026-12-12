@@ -75,6 +75,10 @@ H-10 definido en contrato local v2 con schema específico; CodigoRol global cons
 `VALIDACION`, `SCOPE_INSUFICIENTE` y `NO_DISPONIBLE`: FRONT-00.
 Si no tiene `usuario.ver` no se invita a buscar el correo en el listado.
 
+El formulario explica el reenvío (H6-EVA-02): «Si una persona no llegó a activar su cuenta, repite el
+alta con el mismo correo: recibirá un enlace nuevo y el anterior dejará de servir. Se conservan su
+nombre y su rol.» La respuesta es el mismo `201`, con la cuenta que ya existía (ESC-03.14).
+
 ## Escenarios de interfaz — ¿cómo verificamos?
 
 ### UI-11.1 Alta de vendedor
