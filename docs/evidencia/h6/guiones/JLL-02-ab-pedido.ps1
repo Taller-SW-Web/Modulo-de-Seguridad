@@ -77,6 +77,18 @@ function Login([string]$etiqueta, [string]$correo, [string]$clave) {
     return $r.Cuerpo.accessToken
 }
 
+function Paso([string]$servicio, [string]$paso, [string]$esperado, [scriptblock]$llamada, [scriptblock]$evaluacion) {
+    # Cada paso deja siempre una fila: OK, DIF o NO EJECUTADO si el servicio falla
+    # (sin respuesta), para que el resumen no pueda reportar éxito con la ronda
+    # incompleta. Un HTTP de error sí se ejecuta y se juzga como DIF.
+    try {
+        $r = & $llamada
+        & $evaluacion $r
+    } catch {
+        Registrar $servicio $paso $esperado "NO EJECUTADO ($($_.Exception.Message))" $false
+    }
+}
+
 Write-Host "Inicio: $(AhoraLima) hora de Lima"
 Write-Host "G7: $G7"
 Write-Host "Ventas (G5): $Ventas"
@@ -96,51 +108,65 @@ if (-not $accesoA -or -not $accesoB) {
 }
 
 # --- Ventas (G5): contrato §1.4b /pedidos/me filtra por sub; §1.3 detalle responde 403 al no titular.
-try {
-    $r = Llamar 'GET' "$Ventas/pedidos/me" $null $accesoA
-    $dentroA = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
-    $totalA = if ($r.Cuerpo -and $null -ne $r.Cuerpo.total) { $r.Cuerpo.total } else { '?' }
-    Registrar 'Ventas' 'listado de A' '200 con el pedido' "$($r.Estado) total=$totalA $(if ($dentroA) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and $dentroA)
+Paso 'Ventas' 'listado de A' '200 con el pedido' { Llamar 'GET' "$Ventas/pedidos/me" $null $accesoA } {
+    param($r)
+    $dentro = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
+    $total = if ($r.Cuerpo -and $null -ne $r.Cuerpo.total) { $r.Cuerpo.total } else { '?' }
+    Registrar 'Ventas' 'listado de A' '200 con el pedido' "$($r.Estado) total=$total $(if ($dentro) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and $dentro)
+}
 
-    $r = Llamar 'GET' "$Ventas/pedidos/me" $null $accesoB
-    $dentroB = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
-    $totalB = if ($r.Cuerpo -and $null -ne $r.Cuerpo.total) { $r.Cuerpo.total } else { '?' }
-    Registrar 'Ventas' 'listado de B' '200 sin el pedido' "$($r.Estado) total=$totalB $(if ($dentroB) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and -not $dentroB)
+Paso 'Ventas' 'listado de B' '200 sin el pedido' { Llamar 'GET' "$Ventas/pedidos/me" $null $accesoB } {
+    param($r)
+    $dentro = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
+    $total = if ($r.Cuerpo -and $null -ne $r.Cuerpo.total) { $r.Cuerpo.total } else { '?' }
+    Registrar 'Ventas' 'listado de B' '200 sin el pedido' "$($r.Estado) total=$total $(if ($dentro) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and -not $dentro)
+}
 
-    $r = Llamar 'GET' "$Ventas/pedidos/$Pedido" $null $accesoA
+Paso 'Ventas' 'detalle para A' '200' { Llamar 'GET' "$Ventas/pedidos/$Pedido" $null $accesoA } {
+    param($r)
     Registrar 'Ventas' 'detalle para A' '200' "$($r.Estado) $(if ($r.Cuerpo -and $r.Cuerpo.pedidoId) { $r.Cuerpo.pedidoId } else { '-' })" ($r.Estado -eq 200)
+}
 
-    $r = Llamar 'GET' "$Ventas/pedidos/$Pedido" $null $accesoB
-    Registrar 'Ventas' 'detalle para B' '403 (no titular)' "$($r.Estado) $(if ($r.Cuerpo -and $r.Cuerpo.codigo) { $r.Cuerpo.codigo } elseif ($r.Cuerpo -and $r.Cuerpo.code) { $r.Cuerpo.code } else { '-' })" ($r.Estado -eq 403)
-} catch {
-    Write-Host "ERR  | $(AhoraLima) | Ventas    | servicio inaccesible: $($_.Exception.Message)"
+Paso 'Ventas' 'detalle para B' '403 (no titular)' { Llamar 'GET' "$Ventas/pedidos/$Pedido" $null $accesoB } {
+    param($r)
+    $codigo = if ($r.Cuerpo -and $r.Cuerpo.codigo) { $r.Cuerpo.codigo } elseif ($r.Cuerpo -and $r.Cuerpo.code) { $r.Cuerpo.code } else { '-' }
+    Registrar 'Ventas' 'detalle para B' '403 (no titular)' "$($r.Estado) $codigo" ($r.Estado -eq 403)
 }
 
 # --- Marketplace (G1): BFF con AuthGuard sobre la identidad G7; oculta la existencia del pedido a B.
-try {
-    $r = Llamar 'GET' "$Bff/orders/me" $null $accesoA
-    $dentroA = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
-    Registrar 'Marketplace' 'listado de A' '200 con el pedido' "$($r.Estado) $(if ($r.Fuente) { "fuente=$($r.Fuente)" } else { '-' }) $(if ($dentroA) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and $dentroA)
+Paso 'Marketplace' 'listado de A' '200 con el pedido' { Llamar 'GET' "$Bff/orders/me" $null $accesoA } {
+    param($r)
+    $dentro = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
+    $fuente = if ($r.Fuente) { "fuente=$($r.Fuente)" } else { '-' }
+    Registrar 'Marketplace' 'listado de A' '200 con el pedido' "$($r.Estado) $fuente $(if ($dentro) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and $dentro)
+}
 
-    $r = Llamar 'GET' "$Bff/orders/me" $null $accesoB
-    $dentroB = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
-    Registrar 'Marketplace' 'listado de B' '200 sin el pedido' "$($r.Estado) $(if ($r.Fuente) { "fuente=$($r.Fuente)" } else { '-' }) $(if ($dentroB) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and -not $dentroB)
+Paso 'Marketplace' 'listado de B' '200 sin el pedido' { Llamar 'GET' "$Bff/orders/me" $null $accesoB } {
+    param($r)
+    $dentro = (EnCuerpo $r) -match "\b$([regex]::Escape($Pedido))\b"
+    $fuente = if ($r.Fuente) { "fuente=$($r.Fuente)" } else { '-' }
+    Registrar 'Marketplace' 'listado de B' '200 sin el pedido' "$($r.Estado) $fuente $(if ($dentro) { 'pedido presente' } else { 'pedido ausente' }) $(IdsEnCuerpo $r)" ($r.Estado -eq 200 -and -not $dentro)
+}
 
-    $r = Llamar 'GET' "$Bff/orders/$Pedido" $null $accesoA
+Paso 'Marketplace' 'detalle para A' '200' { Llamar 'GET' "$Bff/orders/$Pedido" $null $accesoA } {
+    param($r)
     Registrar 'Marketplace' 'detalle para A' '200' "$($r.Estado)" ($r.Estado -eq 200)
+}
 
-    $r = Llamar 'GET' "$Bff/orders/$Pedido" $null $accesoB
+Paso 'Marketplace' 'detalle para B' 'denegado (403 u ORDER_NOT_AVAILABLE)' { Llamar 'GET' "$Bff/orders/$Pedido" $null $accesoB } {
+    param($r)
     # El BFF vigente responde 404 ORDER_NOT_AVAILABLE para no revelar la existencia;
     # la denegación de Ventas (403) es la del contrato. Ambas cuentan como denegado.
     $denegado = $r.Estado -eq 403 -or ($r.Estado -eq 404 -and (EnCuerpo $r) -match 'ORDER_NOT_AVAILABLE')
     $codigo = if ($r.Cuerpo -and $r.Cuerpo.error -and $r.Cuerpo.error.code) { $r.Cuerpo.error.code } elseif ($r.Cuerpo -and $r.Cuerpo.code) { $r.Cuerpo.code } else { '-' }
     Registrar 'Marketplace' 'detalle para B' 'denegado (403 u ORDER_NOT_AVAILABLE)' "$($r.Estado) $codigo" $denegado
-} catch {
-    Write-Host "ERR  | $(AhoraLima) | Marketplace | servicio inaccesible: $($_.Exception.Message)"
 }
 
+$esperadas = 10   # 2 logins + 4 de Ventas + 4 de Marketplace
 $mal = @($filas | Where-Object { -not $_.Ok }).Count
-Write-Host "`nResumen: $($filas.Count) comprobaciones | $($filas.Count - $mal) OK | $mal DIF"
+$incompleta = $filas.Count -ne $esperadas
+Write-Host "`nResumen: $($filas.Count)/$esperadas comprobaciones | $($filas.Count - $mal) OK | $mal DIF"
+if ($incompleta) { Write-Host 'RONDA INCOMPLETA: faltan pasos por ejecutar.' }
 Write-Host "Pedido $Pedido | G7/G5/G1 en vivo | fin $(AhoraLima) hora de Lima"
 $claveA = $null; $claveB = $null; $accesoA = $null; $accesoB = $null
-if ($mal -gt 0) { exit 2 }
+if ($mal -gt 0 -or $incompleta) { exit 2 }
