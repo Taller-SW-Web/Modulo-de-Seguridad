@@ -1702,9 +1702,12 @@ paths:
         acepta los términos y la cuenta pasa a `ACTIVO` con el correo
         verificado; entonces se publica `usuario.creado`.
 
-        El enlace es de un solo uso y vale **72 horas**. Si venció, un
-        administrador o el vendedor puede reenviarlo con un alta nueva sobre la
-        misma cuenta, o el titular puede usar la recuperación de contraseña.
+        El enlace es de un solo uso y vale **72 horas**. Si venció y es una
+        cuenta de personal, quien tenga `usuario.crear` lo reemite con
+        `POST /api/v2/usuarios` sobre el mismo correo: se envía un enlace nuevo
+        y el anterior queda invalidado. La reemisión para un cliente registrado
+        en tienda no se define aquí; le corresponde a `registrarClienteAsistido`.
+        La recuperación de contraseña no sirve para una cuenta sin activar.
       security: []
       requestBody:
         required: true
