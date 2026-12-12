@@ -77,9 +77,11 @@ alta con su correo antes de la demo, porque eso enviaría un enlace nuevo.
 
 ## Límites
 
-- El apoyo al POS de Retail depende de que David lo active (H6-DAV-03).
-- **Clientes registrados en tienda:** `/activar-cuenta` también la usará un cliente que dé de alta un
-  vendedor (RF-03.6, aún sin implementar). Para él no sirve «Pide al administrador de la plataforma que
+- El apoyo al POS de Retail queda pendiente de la validación desde el POS (H6-DAV-03, issue #37).
+- **Clientes registrados en tienda:** `/activar-cuenta` también la usa un cliente que da de alta un
+  vendedor (RF-03.6: alta asistida desplegada en Render con
+  [backend #116](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/116), pendiente de
+  validación desde el POS). Para él no sirve «Pide al administrador de la plataforma que
   te envíe uno nuevo», porque la reemisión por `POST /api/v2/usuarios` es solo para cuentas de personal
   (contrato, docs #130). Ese caso no está cubierto (observación de Sergio en #145).
 - **Pantalla del alta tras una reemisión:** sigue diciendo «Cuenta creada», porque la API responde el
