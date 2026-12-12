@@ -16,7 +16,7 @@ UX, evidencia visual y resumen funcional.
 
 ## H6-VAL-02 · Consolidar el resumen funcional final
 
-**Estado** · En curso: base fusionada en [RESUMEN-FUNCIONAL](../../../docs/evidencia/h6/RESUMEN-FUNCIONAL.md) (docs #134); seguridad estática agregada; faltan el SHA del candidato, el análisis dinámico (JJC-02) y observabilidad (#141). **Prioridad** · P1. **Corte** · T−1.
+**Estado** · En PR: [RESUMEN-FUNCIONAL](../../../docs/evidencia/h6/RESUMEN-FUNCIONAL.md) con el candidato final (frontend `e7947a8`, backend `699e607`), el ZAP pasivo (JJC-02), la observabilidad del docs #141 y los límites declarados. **Prioridad** · P1. **Corte** · T−1.
 
 - **Resultado.** Resumen por épica con capacidad, evidencia, versión y límites.
 - **Dependencia.** Evidencias de los responsables y SER-03.
