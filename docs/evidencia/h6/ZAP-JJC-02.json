@@ -1,0 +1,158 @@
+{
+  "zap": "2.17.1",
+  "mode": "safe",
+  "start_lima": "2026-12-11T22:14:06-05:00",
+  "end_lima": "2026-12-11T22:14:23-05:00",
+  "live_sha_confirmado_por_david": {
+    "spa": "e7947a8",
+    "backend": "520119e"
+  },
+  "routes": [
+    {
+      "url": "https://g7-seguridad-spa.onrender.com/login",
+      "status": 200,
+      "final": "https://g7-seguridad-spa.onrender.com/login",
+      "h1": [
+        "Iniciar sesión"
+      ]
+    },
+    {
+      "url": "https://g7-seguridad-spa.onrender.com/recuperar-contrasena",
+      "status": 200,
+      "final": "https://g7-seguridad-spa.onrender.com/recuperar-contrasena",
+      "h1": [
+        "Recuperar contraseña"
+      ]
+    },
+    {
+      "url": "https://g7-seguridad-spa.onrender.com/terminos",
+      "status": 200,
+      "final": "https://g7-seguridad-spa.onrender.com/terminos",
+      "h1": [
+        "Términos de uso"
+      ]
+    },
+    {
+      "url": "https://g7-auth-service.onrender.com/actuator/health",
+      "status": 200,
+      "final": "https://g7-auth-service.onrender.com/actuator/health",
+      "h1": [],
+      "health": "UP"
+    }
+  ],
+  "headers_present": {
+    "https://g7-seguridad-spa.onrender.com/login": {
+      "content-security-policy": false,
+      "x-frame-options": false
+    },
+    "https://g7-seguridad-spa.onrender.com/recuperar-contrasena": {
+      "content-security-policy": false,
+      "x-frame-options": false
+    },
+    "https://g7-seguridad-spa.onrender.com/terminos": {
+      "content-security-policy": false,
+      "x-frame-options": false
+    }
+  },
+  "passive_queue_remaining": 0,
+  "alerts": [
+    {
+      "rule": "10015",
+      "risk": "Informational",
+      "name": "Re-examine Cache-control Directives",
+      "url": "https://g7-seguridad-spa.onrender.com/login",
+      "instances": 1
+    },
+    {
+      "rule": "10015",
+      "risk": "Informational",
+      "name": "Re-examine Cache-control Directives",
+      "url": "https://g7-seguridad-spa.onrender.com/recuperar-contrasena",
+      "instances": 1
+    },
+    {
+      "rule": "10015",
+      "risk": "Informational",
+      "name": "Re-examine Cache-control Directives",
+      "url": "https://g7-seguridad-spa.onrender.com/terminos",
+      "instances": 1
+    },
+    {
+      "rule": "10020",
+      "risk": "Medium",
+      "name": "Missing Anti-clickjacking Header",
+      "url": "https://g7-seguridad-spa.onrender.com/login",
+      "instances": 1
+    },
+    {
+      "rule": "10020",
+      "risk": "Medium",
+      "name": "Missing Anti-clickjacking Header",
+      "url": "https://g7-seguridad-spa.onrender.com/recuperar-contrasena",
+      "instances": 1
+    },
+    {
+      "rule": "10020",
+      "risk": "Medium",
+      "name": "Missing Anti-clickjacking Header",
+      "url": "https://g7-seguridad-spa.onrender.com/terminos",
+      "instances": 1
+    },
+    {
+      "rule": "10038",
+      "risk": "Medium",
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "url": "https://g7-seguridad-spa.onrender.com/login",
+      "instances": 1
+    },
+    {
+      "rule": "10038",
+      "risk": "Medium",
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "url": "https://g7-seguridad-spa.onrender.com/recuperar-contrasena",
+      "instances": 1
+    },
+    {
+      "rule": "10038",
+      "risk": "Medium",
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "url": "https://g7-seguridad-spa.onrender.com/terminos",
+      "instances": 1
+    },
+    {
+      "rule": "10050",
+      "risk": "Informational",
+      "name": "Retrieved from Cache",
+      "url": "https://g7-seguridad-spa.onrender.com/assets/index-DcoOYfsA.css",
+      "instances": 2
+    },
+    {
+      "rule": "10050",
+      "risk": "Informational",
+      "name": "Retrieved from Cache",
+      "url": "https://g7-seguridad-spa.onrender.com/assets/index-XwuVfK7-.js",
+      "instances": 2
+    },
+    {
+      "rule": "10109",
+      "risk": "Informational",
+      "name": "Modern Web Application",
+      "url": "https://g7-seguridad-spa.onrender.com/login",
+      "instances": 1
+    },
+    {
+      "rule": "10109",
+      "risk": "Informational",
+      "name": "Modern Web Application",
+      "url": "https://g7-seguridad-spa.onrender.com/recuperar-contrasena",
+      "instances": 1
+    },
+    {
+      "rule": "10109",
+      "risk": "Informational",
+      "name": "Modern Web Application",
+      "url": "https://g7-seguridad-spa.onrender.com/terminos",
+      "instances": 1
+    }
+  ]
+}
