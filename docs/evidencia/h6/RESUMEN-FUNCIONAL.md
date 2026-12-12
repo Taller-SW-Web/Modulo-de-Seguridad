@@ -9,7 +9,7 @@
 
 | Épica | Capacidad demostrable | Último resultado comprobado | Límites conocidos | Validación H6 |
 |---|---|---|---|---|
-| EP-01 · Registro y gestión de usuarios | Alta de personal con activación por enlace; baja y reactivación | H5: [Alta de personal y activación](../h5/FEAT-13.md) · [Baja y reactivación](../h5/FEAT-02.md) | La SPA todavía remite al administrador cuando el enlace vence (mejora de texto en H6-EVA-02) | Reemisión fusionada ([backend #110](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/110)) y [ensayada en Render](README.md#reemisión-del-enlace-de-personal): mismo UUID, el enlace anterior queda «ya usado» y el nuevo activa la cuenta. El enlace vencido está cubierto en CI |
+| EP-01 · Registro y gestión de usuarios | Alta de personal con activación por enlace; baja y reactivación | H5: [Alta de personal y activación](../h5/FEAT-13.md) · [Baja y reactivación](../h5/FEAT-02.md) | | Reemisión fusionada ([backend #110](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/pull/110)) y [ensayada en Render](README.md#reemisión-del-enlace-de-personal): mismo UUID, el enlace anterior queda «ya usado» y el nuevo activa la cuenta. El enlace vencido está cubierto en CI. La SPA ya indica cómo pedir un enlace nuevo ([frontend #36](https://github.com/Taller-SW-Web/G7-Modulo-de-Seguridad-Frontend/pull/36)), verificado en [VAL-01](VAL-01-UX.md#recorrido-1--activación-de-cuenta-activar-cuenta) |
 | EP-02 · Autenticación y sesiones | Ingreso, renovación y cierre de sesión; token de acceso cifrado opcional | H5: [Playwright contra Render](../h5/FEAT-12.md) · [Token cifrado](../h5/FEAT-16.md) | Rendimiento del ingreso bajo concurrencia: ver la sección de rendimiento | Pendiente: ingreso y cierre en el candidato |
 | EP-03 · Credenciales | Cambio y recuperación de contraseña | H4: [Acceso y recuperación con Marketplace](../h4/FEAT-11.md) | | Pendiente: registrar el recorrido de la defensa |
 | EP-04 · Segundo factor | Activación de MFA y casos negativos | H5: [Segundo factor y casos negativos](../h5/FEAT-07.md) | | Pendiente: MFA del administrador en el ensayo |
@@ -32,6 +32,18 @@
 |---|---|---|
 | Alerta de la pasarela con disparo controlado y recuperación (H6-SER-02) | `OBSERVABILIDAD.md` en el [docs PR #141](https://github.com/Taller-SW-Web/Modulo-de-Seguridad/pull/141) | En revisión |
 
+## Seguridad
+
+| Control | Resultado | Fuente |
+|---|---|---|
+| CodeQL | Backend: 1 alerta (`java/spring-disabled-csrf-protection`), abierta para revisión del equipo backend. Frontend: 0 alertas | [Informe H6-JJC-01](SEGURIDAD.md) (backend PR #109, frontend PR #34) |
+| Gitleaks | 0 detecciones en backend y frontend | [Informe H6-JJC-01](SEGURIDAD.md) |
+| Dependency Review | 0 dependencias vulnerables en los cambios de ambos PR | [Informe H6-JJC-01](SEGURIDAD.md) |
+| Trivy (imagen del backend) | 0 HIGH y 0 CRITICAL activos con las excepciones vigentes (`CVE-2026-47884` y `CVE-2026-47890`, a revisar antes del 27-feb-2027) | [Informe H6-JJC-01](SEGURIDAD.md) |
+| Análisis dinámico en QA (H6-JJC-02) | Bloqueado por disponibilidad de QA | [Tablero de Juan José](../../../tareas/hito-6/juan-cano/TAREAS.md) |
+
+El informe se cotejará con los SHA del candidato final (H6-DAV-05).
+
 ## Rendimiento (H5, respaldo)
 
 Herramienta: script propio en Python ([`carga_h5.py`](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/blob/develop/docs/evidencia/carga/carga_h5.py)) contra `g7-auth-service.onrender.com`. Fuente: [informe FEAT-17](https://github.com/Taller-SW-Web/Modulo-de-Seguridad-Backend/blob/develop/docs/evidencia/h5/FEAT-17.md).
@@ -52,7 +64,7 @@ Comentario de la sustentación H5: para la entrega final se pidió una herramien
 ## Por completar antes de T−1
 
 - SHA y entorno del candidato en cada fila H6.
-- SHA del candidato final y resultado de seguridad (CI y análisis dinámico, H6-JJC).
+- SHA del candidato final y cotejo del informe de seguridad con esas versiones.
+- Análisis dinámico en QA (H6-JJC-02).
 - Enlace definitivo de observabilidad cuando se fusione el docs #141.
-- Mejora de texto de activación en la SPA (H6-EVA-02).
 - Enlaces probados para abrir en la defensa.

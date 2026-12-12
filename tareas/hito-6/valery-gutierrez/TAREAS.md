@@ -6,7 +6,7 @@ UX, evidencia visual y resumen funcional.
 
 ## H6-VAL-01 · Verificar UX de Auditoría y activación
 
-**Estado** · En curso: «antes» de ambos recorridos y «después» de Auditoría en [VAL-01-UX](../../../docs/evidencia/h6/VAL-01-UX.md); falta el «después» de activación (EVA-02). **Prioridad** · P1. **Corte** · T−2.
+**Estado** · En PR: «antes» y «después» de Auditoría y activación en [VAL-01-UX](../../../docs/evidencia/h6/VAL-01-UX.md); dos mejoras acreditadas con capturas. **Prioridad** · P1. **Corte** · T−2.
 
 - **Resultado.** Dos mejoras visibles con evidencias antes y después.
 - **Dependencia.** DAV-02 y EVA-02.
@@ -16,7 +16,7 @@ UX, evidencia visual y resumen funcional.
 
 ## H6-VAL-02 · Consolidar el resumen funcional final
 
-**Estado** · Pendiente. **Prioridad** · P1. **Corte** · T−1.
+**Estado** · En curso: base fusionada en [RESUMEN-FUNCIONAL](../../../docs/evidencia/h6/RESUMEN-FUNCIONAL.md) (docs #134); seguridad estática agregada; faltan el SHA del candidato, el análisis dinámico (JJC-02) y observabilidad (#141). **Prioridad** · P1. **Corte** · T−1.
 
 - **Resultado.** Resumen por épica con capacidad, evidencia, versión y límites.
 - **Dependencia.** Evidencias de los responsables y SER-03.
