@@ -26,6 +26,7 @@ otros módulos cambia.
 | Alta administrativa en `POST /scopes` (SPEC-19) | v2 2.2.0 | No. Requiere `integracion.gestionar` |
 | Permiso `integracion.gestionar` en el claim `permisos` de `ADMIN_SISTEMA` | SPEC-11 | No. `permisos` solo lleva permisos de este módulo |
 | Alta administrativa de personal `POST /api/v2/usuarios` (FEAT-13) | v2, sin cambios de esquema desde 2.0.0 | No. El alcance está en [decisiones del PO para H5](../../plan/hito-5/DECISIONES-PO.md) |
+| Servidores de Render y de la pasarela de Azure API Management (FEAT-19, 10-dic) | v1 1.2.0, solo `servers` | No. La URL directa sigue igual; la pasarela es opcional y exige la clave del módulo |
 | Reemisión del enlace de activación (H6-SER-01, 5-dic) | v1 1.2.0 y v2 2.2.0, solo descripciones | No. Aclara que un alta sobre una cuenta de personal sin activar responde `201` con la misma cuenta y reemite el enlace, y que la recuperación de contraseña no sirve para cuentas sin activar |
 
 ## Verificar
