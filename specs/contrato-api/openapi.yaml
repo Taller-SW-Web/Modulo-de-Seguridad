@@ -2348,6 +2348,13 @@ paths:
         permiso también.
 
         Los resultados llegan de más reciente a más antiguo.
+
+        **Validación de filtros:** `accion` debe ser un código del catálogo de
+        SPEC-12, `actorId` solo admite letras, dígitos, `_` y `-` (hasta 64),
+        `ip` solo dígitos, letras hexadecimales, `.` y `:` (hasta 45), `desde`
+        no puede ser posterior a `hasta`, y `pagina` y `tamano` deben estar en
+        su rango. Cualquier otro valor responde `400 VALIDACION`. La respuesta
+        no se guarda en caché (`Cache-Control: no-store`).
       parameters:
         - name: objetivoUsuarioId
           in: query
@@ -2386,17 +2393,32 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginaAuditoria'
+        '400':
+          $ref: '#/components/responses/Validacion'
         '401':
           $ref: '#/components/responses/NoAutenticado'
         '403':
           $ref: '#/components/responses/ScopeInsuficiente'
+        '503':
+          description: |
+            El registro de auditoría no está disponible en este momento; reintenta
+            más tarde. Código `NO_DISPONIBLE`.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
 
   /auditoria/exportar:
     get:
+      x-estado-implementacion: no-implementada-h6
       tags: [Auditoría]
       operationId: exportarAuditoria
       summary: Exporta el resultado de un filtro
       description: |
+        **No implementada en el candidato H6:** el backend solo expone la
+        consulta paginada `GET /auditoria` (backend #112). La exportación queda
+        definida para una entrega posterior.
+
         Definido por SPEC-13. Acepta los mismos filtros que `GET /auditoria` y
         devuelve **exactamente los mismos registros**, sin paginar. Un filtro que
         abarque más de 100 000 registros se rechaza en vez de intentar
